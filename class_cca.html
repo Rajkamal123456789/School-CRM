@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>School System</title>
+  <link rel="stylesheet" href="assets/styles/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <div id="header"></div> 
+
+  <div class="layout">
+    <div id="navbar"></div>
+
+    <div class="main-content">
+      <div class="page-body" id="content">
+        <h2> Class List of CCA </h2>
+
+        <div class="activity-search-row">
+            <label>Select CCA:</label>
+            <select id="ccaSelect">
+                <option value="" disabled selected>Select CCA</option>
+                <option value="ECO Club">ECO Club</option>
+                <option value="Literary Club">Literary Club</option>
+                <option value="Math and Science Club">Math and Science Club</option>
+                <option value="Origami Club">Origami Club</option>
+                <option value="Fine Arts Club">Fine Arts Club</option>
+                <option value="GK Club">GK Club</option>
+                <option value="Singing">Singing</option>
+                <option value="Guitar">Guitar</option>
+                <option value="Keyboard">Keyboard</option>
+                <option value="Dance">Dance</option>
+                <option value="Art Expression">Art Expression</option>
+            </select>
+            <button onclick="loadClassCCAData()">Load Report</button>
+        </div>
+
+        <div class="report-container">
+            <table id="resultsTable">
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Student Name</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsBody"></tbody>
+            </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div> 
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/general.js"></script>
+  <script src="assets/js/students.js"></script>
+  <script>
+
+    includeHTML("navbar", "partials/navbar.html");
+    includeHTML("header", "partials/header.html");
+    includeHTML("footer", "partials/footer.html");
+
+  </script>
+
+</body>
+</html>

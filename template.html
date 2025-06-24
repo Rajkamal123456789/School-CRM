@@ -1,0 +1,31 @@
+<body>
+  <div id="header"></div> <!-- OUTSIDE layout -->
+
+  <div class="layout">
+    <div id="navbar"></div>
+
+    <div class="main-content">
+      <div class="page-body" id="content">
+        <!-- This part will be replaced or populated in each page -->
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div> <!-- OUTSIDE layout -->
+
+  <script>
+    async function includeHTML(id, file) {
+      try {
+        const res = await fetch(file);
+        const html = await res.text();
+        document.getElementById(id).innerHTML = html;
+      } catch (err) {
+        document.getElementById(id).innerHTML = "<p>Error loading " + file + "</p>";
+      }
+    }
+
+    includeHTML("navbar", "partials/navbar.html");
+    includeHTML("header", "partials/header.html");
+    includeHTML("footer", "partials/footer.html");
+  </script>
+</body>

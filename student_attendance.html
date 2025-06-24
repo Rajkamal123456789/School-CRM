@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>School System</title>
+  <link rel="stylesheet" href="assets/styles/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <div id="header"></div> 
+
+  <div class="layout">
+    <div id="navbar"></div>
+
+    <div class="main-content">
+      <div class="page-body" id="content">
+        <h2>Attendance Register</h2>
+        <form class="horizontalForm" id="attendanceForm">
+          <div class="form-group">
+            <label for="teacher_id">Teacher ID:</label>
+            <input type="number" id="teacher_id" required>
+          </div>
+
+          <div class="form-group">
+            <label for="class_section_dropdown">Class & Section:</label>
+            <select id="class_section_dropdown" required>
+              <option value="" disabled selected>Select Class & Section</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="attendance_date">Date:</label>
+            <input type="date" id="attendance_date" required>
+          </div>
+
+          <div class="form-group">
+            <button type="submit">Load Students</button>
+          </div>
+        </form>
+
+        <hr>
+
+        <div id="attendanceCardsContainer"></div>
+
+        <div id="summary" style="display: none;">
+          <p><strong>Total Present:</strong> <span id="totalPresent">0</span></p>
+          <p><strong>Total Absent:</strong> <span id="totalAbsent">0</span></p>
+          <button id="submitAttendanceBtn">Submit Attendance</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div> 
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/general.js"></script>
+  <script src="assets/js/students.js"></script>
+  <script>
+
+    includeHTML("navbar", "partials/navbar.html");
+    includeHTML("header", "partials/header.html");
+    includeHTML("footer", "partials/footer.html");
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const teacherIdInput = document.getElementById("teacher_id");
+      const dropdown = document.getElementById("class_section_dropdown");
+      const form = document.getElementById("attendanceForm");
+      const container = document.getElementById("attendanceCardsContainer");
+      const submitBtn = document.getElementById("submitAttendanceBtn");
+      const presentCount = document.getElementById("totalPresent");
+      const absentCount = document.getElementById("totalAbsent");
+
+      teacherIdInput.addEventListener("blur", () => {
+        const teacherId = teacherIdInput.value;
+        loadClassSections({ teacherId, dropdown });
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const [cls, section] = dropdown.value.split(",");
+        loadStudentsAttendance({ cls, section, container, submitBtn, presentCount, absentCount });
+      });
+
+      submitBtn.addEventListener("click", () => {
+        const teacherId = teacherIdInput.value;
+        const [cls, section] = dropdown.value.split(",");
+        const date = document.getElementById("attendance_date").value;
+        submitAttendance({ teacherId, cls, section, date, container, submitBtn });
+      });
+    });
+  </script>
+
+</body>
+</html>

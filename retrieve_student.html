@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>School System</title>
+  <link rel="stylesheet" href="assets/styles/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <div id="header"></div> 
+
+  <div class="layout">
+    <div id="navbar"></div>
+
+    <div class="main-content">
+      <div class="page-body" id="content">
+        <h2> Display Students </h2>
+
+        <div id="searchBox">
+            Enter Student ID: <input type="number" id="searchID" />
+            <button onclick="retrieve_student()">Search</button>
+        </div>
+
+        <div class="report-container">
+            <table id="resultsTable" style="display:none;">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Admission No.</th>
+                        <th>Name</th>
+                        <th>Gender</th>
+                        <th>DOB</th>
+                        <th>Emergency Contact</th>
+                        <th>Class</th>
+                        <th>Section</th>
+                        <th>House</th>
+                        <th>Lang 2</th>
+                        <th>Lang 3</th>
+                        <th>Enrichment</th>
+                        <th>CCA</th>
+                        <th>Edit</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsBody"></tbody>
+            </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div> 
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/students.js"></script>
+  <script src="assets/js/general.js"></script>
+  <script>
+
+    includeHTML("navbar", "partials/navbar.html");
+    includeHTML("header", "partials/header.html");
+    includeHTML("footer", "partials/footer.html");
+    
+  </script>
+
+</body>
+</html>
+

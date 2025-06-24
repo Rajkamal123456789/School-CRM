@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>School System</title>
+  <link rel="stylesheet" href="assets/styles/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <div id="header"></div> 
+
+  <div class="layout">
+    <div id="navbar"></div>
+
+    <div class="main-content">
+      <div class="page-body" id="content">
+        <h2 id="title"> Teacher Creation Form </h2>
+        <form id="teacher_form">
+            <input type="hidden" id="teacher_id">
+
+            <label><span id="ast"> * </span> Employee ID:</label>
+            <input type="text" id="employee_id" required>
+
+            <label><span id="ast"> * </span> First Name:</label>
+            <input type="text" id="first_name" required>
+
+            <label>Last Name:</label>
+            <input type="text" id="last_name">
+
+            <label>City:</label>
+            <input type="text" id="city">
+
+            <label>State:</label>
+            <input type="text" id="state">
+
+            <label><span id="ast"> * </span>Address:</label>
+            <input type="text" id="address" required>
+
+            <label><span id="ast"> * </span>Phone Number:</label>
+            <input type="number" id="mobile" required>
+
+            <label><span id="ast"> * </span>Emergency Contact:</label>
+            <input type="number" id="emergency_contact" required>
+
+            <label><span id="ast"> * </span> Email Address:</label>
+            <input type="email" id="email" required>
+
+            <label><span id="ast">*</span> Blood Group:</label>
+            <select id="blood_group">
+                <option value="" disabled selected>Select Blood Group</option>
+                <option value="A+ve">A+ve</option>
+                <option value="B+ve">B+ve</option>
+                <option value="AB+ve">AB+ve</option>
+                <option value="O+ve">O+ve</option>
+                <option value="A-ve">A-ve</option>
+                <option value="B-ve">B-ve</option>
+                <option value="AB-ve">AB-ve</option>
+                <option value="O-ve">O-ve</option>
+            </select>
+
+            <label><span id="ast"> * </span> Date of Joining:</label>
+            <input type="date" id="date_of_joining" required>
+
+            <label>Account Details:</label>
+            <input type="text" id="account_details">
+
+            <label>PF Details:</label>
+            <input type="text" id="pf_details">
+
+            <label>EPF:</label>
+            <input type="text" id="epf">
+
+            <label>ESI:</label>
+            <input type="text" id="esi">
+
+            <label>Years of Experience:</label>
+            <input type="number" id="years_of_experience">
+
+            <label>Qualifications:</label>
+            <input type="text" id="qualifications">
+
+            <label><span id="ast">*</span> Role:</label>
+            <select id="role">
+                <option value="" disabled selected>Select Role</option>
+                <option value="PGT">PGT</option>
+                <option value="TGT">TGT</option>
+                <option value="Primary">Primary</option>
+                <option value="Nursery">Nursery</option>
+                <option value="Coordinator">Coordinator</option>
+                <option value="Senior Coordinator">Senior Coordinator</option>
+                <option value="Principal">Principal</option>
+            </select>
+
+            <label>Class Levels:</label>
+            <select id="class_levels">
+                <option value="" disabled selected>Select Class Levels</option>
+                <option value="I - V">I - V</option>
+                <option value="VI - XII">VI - XII</option>
+            </select>
+
+            <label>Subjects Taught:</label>
+            <input type="text" id="subjects_taught">
+
+            <div id="activeContainer"></div>
+
+            <button type="submit" id="formButton">Submit</button>
+        </form>
+
+        <p id="message"></p>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div> 
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/teachers.js"> </script>
+  <script src="assets/js/general.js"> </script>
+  <script>
+
+    includeHTML("navbar", "partials/navbar.html");
+    includeHTML("header", "partials/header.html");
+    includeHTML("footer", "partials/footer.html");
+
+    const teacherId = new URLSearchParams(window.location.search).get('teacher_id');
+    const formButton = document.getElementById('formButton');
+    const activeContainer = document.getElementById('activeContainer');
+
+    if (teacherId) {
+        document.getElementById('title').innerText = 'Teacher Updation Form';
+        formButton.textContent = "Update teacher";
+        document.getElementById('teacher_id').value = teacherId;
+
+        activeContainer.innerHTML = `
+            <label>Active:</label>
+            <select id="active">
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        `;
+
+        populate_teacher_form(teacherId);
+    }
+
+    handle_teacher_form_submission(teacherId);
+  </script>
+
+</body>
+</html>
