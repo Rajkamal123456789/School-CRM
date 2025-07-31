@@ -16,8 +16,10 @@ async function postCall(endPoint, data) {
   myHeaders.append("Accept", "application/json");
   myHeaders.append("Content-Type", "application/json");
 
+  finalEndPoint = postCallPreProcess(endPoint);
+
   try {
-    const response = await fetch(baseUrl + endPoint, {
+    const response = await fetch(baseUrl + finalEndPoint, {
       method: "POST",
       headers: myHeaders,
       body: data,
@@ -36,6 +38,30 @@ async function postCall(endPoint, data) {
     alert(error);
     return null;
   }
+}
+
+function postCallPreProcess(functionName) {
+  // Student functions
+  if (
+    functionName == "/student"
+  ) {
+    return studentEndPoint;
+  }
+  // Subject functions
+  else if (
+    functionName == "/subject"
+  ) {
+    return subjectEndPoint;
+  }
+   // Teacher functions
+  else if (
+    functionName == "/teacher"
+  ) {
+    return teacherEndPoint;
+  } 
+  // TODO delete ths later
+  else return "";
+  // else return mainEndPoint;
 }
 
 // ========== Handle browser back/forward navigation ==========
