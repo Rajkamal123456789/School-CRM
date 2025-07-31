@@ -1,7 +1,6 @@
-var baseUrl =
-  "http://127.0.0.1:5000/";
+var baseUrl = "https://st22u5z9ei.execute-api.ap-south-1.amazonaws.com/dev/";
 
-var studentEndPoint = "student";
+var studentEndPoint = "SCRM-StudentApp";
 
 var teacherEndPoint = "teacher";
 
