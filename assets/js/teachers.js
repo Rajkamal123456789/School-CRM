@@ -2,11 +2,13 @@
 async function retrieve_teacher() {
     const teacher_id = document.getElementById('searchID').value;
 
-    const data = await postCall('/teacher', JSON.stringify({
+    const response = await postCall('/teacher', JSON.stringify({
         action: 'retrieve',
         teacher_id: teacher_id
     }));
-    
+
+    const data = response.result.teachers;
+
     const table = document.getElementById('resultsTable');
     const tbody = document.getElementById('resultsBody');
     tbody.innerHTML = '';
@@ -50,11 +52,13 @@ async function retrieve_teacher() {
 
 //============== Teachers Form Page ====================
 async function populate_teacher_form(teacherId) {
-    const data = await postCall('/teacher', JSON.stringify({
+    const response = await postCall('/teacher', JSON.stringify({
         action: 'retrieve',
         teacher_id: teacherId
     }));
-    
+
+    const data = response.result.teachers;
+
     if (data.length > 0) {
         const teacher = data[0]; // <- Fix: access the object properly
         document.getElementById('teacher_id').value = teacher.teacher_id;
@@ -123,11 +127,12 @@ function handle_teacher_form_submission(teacherId) {
             title.innerText = "Teacher Updation Form";
         }
 
-       const response = await postCall('/teacher', JSON.stringify(data));
+        const response = await postCall('/teacher', JSON.stringify(data));
 
         if (response) {
             message.style.color = response.error ? 'red' : 'green';
             message.innerText = response.message || response.error || "Operation complete.";
+            //  studentId is not defined
             if (!studentId && !response.error) {
                 form.reset();
             }
@@ -159,10 +164,13 @@ function getClassRange(levels) {
 
 async function loadMappedSubjects(teacherId) {
     try {
-        const data = await postCall('/teacher', JSON.stringify({
+        const response = await postCall('/teacher', JSON.stringify({
             action: 'get_mapped',
             teacher_id: teacherId
         }));
+
+        const data = response.result.mapped_subjects;
+
         return data || [];
     } catch (err) {
         console.error("Error loading mapped subjects:", err);
@@ -172,16 +180,20 @@ async function loadMappedSubjects(teacherId) {
 }
 
 async function loadSubjects(teacherId, classLevels, mappedSubjectSections) {
+
     const [minClass, maxClass] = getClassRange(classLevels);
 
-    const data = await postCall('/teacher', JSON.stringify({
+    const response = await postCall('/teacher', JSON.stringify({
         action: 'retrieve'
     }));
+
+    const data = response.result.teachers;
 
     const container = document.getElementById("subjectCardsContainer");
     container.innerHTML = "";
 
     data.forEach(subject => {
+        console.log("subject",subject)
         const classNum = parseInt(subject.class);
         if (classNum >= minClass && classNum <= maxClass) {
             const card = document.createElement("div");
@@ -225,7 +237,10 @@ async function mapSubject(teacherId, subjectId, sectionContainerId) {
         action: 'get_mapped',
         teacher_id: teacherId
     }));
-    const mappedSet = new Set(mappedData.map(entry => `${entry.subject_id}-${entry.section}`));
+
+    const mapData = mappedData.result.mapped_subjects;
+
+    const mappedSet = new Set(mapData.map(entry => `${entry.subject_id}-${entry.section}`));
     const newSections = selectedSections.filter(section => !mappedSet.has(`${subjectId}-${section}`));
 
     if (newSections.length === 0) {
@@ -233,12 +248,14 @@ async function mapSubject(teacherId, subjectId, sectionContainerId) {
         return;
     }
 
-    const data = await postCall('/teacher', JSON.stringify({
-            action: 'mapping',
-            teacher_id: teacherId,
-            subject_id: subjectId,
-            sections: newSections
-        }));
+    const response = await postCall('/teacher', JSON.stringify({
+        action: 'mapping',
+        teacher_id: teacherId,
+        subject_id: subjectId,
+        sections: newSections
+    }));
+
+    const data = response.result.mapped;
 
     if (data.message) {
         newSections.forEach(section => {

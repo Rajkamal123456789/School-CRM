@@ -2,21 +2,23 @@
 async function retrieve_student() {
     const student_id = document.getElementById('searchID').value;
 
-    const data = await postCall('/student', JSON.stringify({
+    const response = await postCall('/student', JSON.stringify({
         action: 'retrieve',
         student_id: student_id
     }));
+
+    const data = response.result.students;
 
     const table = document.getElementById('resultsTable');
     const tbody = document.getElementById('resultsBody');
 
     if (!data || data.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="12" style="text-align:center;">No records found</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="12" style="text-align:center;">No records found</td></tr>`;
     } else {
-      let rows = "";
-      data.forEach(student => {
-        if (student.active === 1 || student.active === '1') {
-          rows += `<tr>
+        let rows = "";
+        data.forEach(student => {
+            if (student.active === 1 || student.active === '1') {
+                rows += `<tr>
             <td>${student.student_id}</td>
             <td>${student.adm}</td>
             <td>${student.name}</td>
@@ -36,9 +38,9 @@ async function retrieve_student() {
               </a>
             </td>
           </tr>`;
-        }
-      });
-      tbody.innerHTML = rows;
+            }
+        });
+        tbody.innerHTML = rows;
     }
 
     document.getElementById('searchBox').style.display = 'none';
@@ -48,18 +50,22 @@ async function retrieve_student() {
 // ==================== Student Form Page ====================
 async function populate_student_form(studentId) {
 
-    const data = await postCall('/student', JSON.stringify({
+    const response = await postCall('/student', JSON.stringify({
         action: 'retrieve',
         student_id: studentId
     }));
-        
+
+    const data = response.result.students;
+
     if (data.length > 0) {
         const student = data[0];
+
+        const [day, month, year] = student.dob.split('-');
 
         document.getElementById('adm').value = student.adm;
         document.getElementById('name').value = student.name;
         document.getElementById('gender').value = student.gender;
-        document.getElementById('dob').value = new Date(student.dob).toISOString().split('T')[0];
+        document.getElementById('dob').value = `${year}-${month}-${day}`;
         document.getElementById('age').value = student.age;
         document.getElementById('blood_group').value = student.blood_group;
         document.getElementById('fphone').value = student.fphone || '';
@@ -97,6 +103,7 @@ async function populate_student_form(studentId) {
     }
 }
 
+
 function handle_student_form_submission(studentId) {
     const form = document.getElementById('studentForm');
     const message = document.getElementById('message');
@@ -132,8 +139,8 @@ function handle_student_form_submission(studentId) {
 
         if (studentId) {
             data.student_id = studentId;
-            data.active = document.getElementById('active').value;
-            title.innerText = 'Student Updation Form';
+            const activee = document.getElementById('active');
+            data.active = activee ? activee.value : '';
         }
 
         const response = await postCall('/student', JSON.stringify(data));
@@ -189,7 +196,7 @@ function updateEnrichmentOptions() {
         enrichField.disabled = true;
         ccaField.value = 'None';
         ccaField.disabled = true;
-    } 
+    }
 }
 
 function updateLangOptions() {
@@ -237,12 +244,13 @@ async function loadSubjects() {
     if (!teacherId) return;
 
     try {
-        const data = await postCall('/student', JSON.stringify({
+        const response = await postCall('/student', JSON.stringify({
             action: 'get_subjects_by_teacher',
             teacher_id: teacherId
         }));
 
-        const subjects = await response.json();
+        const subjects = response.result.subject_by_teacher;
+
         const dropdown = document.getElementById("subject_dropdown");
         dropdown.innerHTML = '<option value="">Select Subject</option>';
 
@@ -270,7 +278,7 @@ async function loadExamTypes() {
     currentSection = section;
 
     examType.innerHTML = '<option value="">Select Test Type</option>';
-    
+
     if (currentClass >= 1 && currentClass <= 3) {
         const option = document.createElement("option");
         option.value = "Unit Test";
@@ -423,7 +431,7 @@ async function loadMarks() {
     markInputs.forEach(input => {
         input.setAttribute("max", maxMark);
         input.setAttribute("min", 0);
-        input.value = ""; 
+        input.value = "";
     });
 }
 
@@ -462,11 +470,13 @@ async function loadStudents(event) {
     currentTestNumber = testNumber;
 
     try {
-        const students = await postCall('/student', JSON.stringify({
+        const response = await postCall('/student', JSON.stringify({
             action: 'get_students_for_subject',
             class: className,
             section: section
         }));
+
+        const students = response.result.students_for_subject;
 
         const container = document.getElementById("studentCardsContainer");
         container.innerHTML = "";
@@ -546,31 +556,46 @@ async function submitMarks() {
         });
     }
 
-    const data = await postCall('/student', JSON.stringify({
+    const response = await postCall('/student', JSON.stringify({
         action: 'submit_marks',
         marks: marksData
     }));
-    
-    if (data.message) {
+
+    if (response.message === "Marks already submitted for this test.") {
+        const submitBtn = document.getElementById("submitBtn");
+        submitBtn.textContent = "Already Submitted";
+        submitBtn.classList.add("submitted");
+        submitBtn.disabled = true;
+        message.style.color = 'red';
+        message.innerText = "Marks have already been submitted for this test. Please check before re-submitting.";
+    } else if (response.success && response.message) {
         const submitBtn = document.getElementById("submitBtn");
         submitBtn.textContent = "Submitted";
         submitBtn.classList.add("submitted");
         submitBtn.disabled = true;
         message.style.color = 'green';
-        message.innerText = data.message;
+        message.innerText = result.message;
     } else {
-        console.log("Failed to submit marks.");
+        const submitBtn = document.getElementById("submitBtn");
+        submitBtn.textContent = "Submit";
+        submitBtn.classList.remove("submitted");
+        submitBtn.disabled = false;
+        message.style.color = 'red';
+        message.innerText = "Failed to submit marks: " + (result.message || "Unknown error");
     }
+
 }
 
 //=============== Students Attendance Page ================
 async function loadClassSections({ teacherId, dropdown }) {
     if (!teacherId) return;
 
-    const data = await postCall('/student', JSON.stringify({
+    const response = await postCall('/student', JSON.stringify({
         action: 'get_class_sections_by_teacher',
         teacher_id: teacherId
     }));
+
+    const data = response.result.section_by_teacher;
 
     dropdown.innerHTML = '<option value="">Select Class & Section</option>';
     data.forEach(cs => {
@@ -584,11 +609,13 @@ async function loadClassSections({ teacherId, dropdown }) {
 async function loadStudentsAttendance({ cls, section, container, submitBtn, presentCount, absentCount }) {
     if (!cls || !section) return;
 
-    const students = await postCall('/student', JSON.stringify({
+    const response = await postCall('/student', JSON.stringify({
         action: 'get_students_for_subject',
         class: cls,
         section: section
     }));
+
+    const students = response.result.students_for_subject;
 
     container.innerHTML = "";
     presentCount.textContent = `Present: ${students.length}`;
@@ -624,7 +651,7 @@ async function loadStudentsAttendance({ cls, section, container, submitBtn, pres
 
     container.querySelectorAll(".attendance-toggle").forEach(toggle => {
         toggle.addEventListener("change", () => {
-        updateAttendanceCounts({ container, presentCount, absentCount });
+            updateAttendanceCounts({ container, presentCount, absentCount });
         });
     });
 }
@@ -633,7 +660,7 @@ function updateAttendanceCounts({ container, presentCount, absentCount }) {
     const toggles = container.querySelectorAll(".attendance-toggle");
     let present = 0;
     toggles.forEach(toggle => {
-    if (toggle.checked) present++;
+        if (toggle.checked) present++;
     });
     const absent = toggles.length - present;
     presentCount.textContent = `Present: ${present}`;
@@ -643,46 +670,53 @@ function updateAttendanceCounts({ container, presentCount, absentCount }) {
 async function submitAttendance({ teacherId, cls, section, date, container, submitBtn }) {
 
     if (!teacherId || !cls || !section || !date) {
-    console.log("Please fill in all fields.");
-    return;
+        console.log("Please fill in all fields.");
+        return;
     }
 
     const records = [];
 
     container.querySelectorAll(".attendance-student-card").forEach(card => {
-    const studentId = card.dataset.studentId;
-    const status = card.querySelector(".attendance-toggle").checked ? "Present" : "Absent";
+        const studentId = card.dataset.studentId;
+        const status = card.querySelector(".attendance-toggle").checked ? "Present" : "Absent";
 
-    records.push({
-        teacher_id: teacherId,
-        class: cls,
-        section: section,
-        student_id: studentId,
-        date: date,
-        status: status
-    });
+        records.push({
+            teacher_id: teacherId,
+            class: cls,
+            section: section,
+            student_id: studentId,
+            date: date,
+            status: status
+        });
     });
 
-    fetch("http://localhost:5000/student", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ action: 'submit_attendance' , attendance: records })
-    })
+    // fetch("http://localhost:5000/student", {
+    //     method: "POST",
+    //     headers: { "Content-Type": "application/json" },
+    //     body: JSON.stringify({ action: 'submit_attendance', attendance: records })
+    // })
 
     const students = await postCall('/student', JSON.stringify({
         action: 'submit_attendance',
         attendance: records
     }));
 
-    if (data.message === "Attendance already exists for this date") {
-        console.log("Attendance already submitted for this date.");
-    } else if (data.message === "Success") {
-        console.log("Attendance submitted successfully!");
+    console.log("student submit attendance", students)
+
+    const parsing = JSON.parse(students.body);
+
+    console.log("parsing", parsing)
+
+    if (parsing.message === "Attendance already exists for this date") {
+        alert("Attendance already submitted for this date.");
+    } else if (parsing.message === "Attendance Submitted Successfully!") {
+        alert("Attendance submitted successfully!");
         submitBtn.disabled = true;
         submitBtn.textContent = "Submitted";
     } else {
         console.log("Failed to submit attendance.");
     }
+
 }
 
 //============ Attendance Report Page ===============
@@ -694,12 +728,14 @@ async function attendance_report(event) {
     const sectionVal = document.getElementById('section').value;
     const dateVal = document.getElementById('date').value;
 
-    const data = await postCall('/student', JSON.stringify({
+    const response = await postCall('/student', JSON.stringify({
         action: 'attendance_report',
         class: classVal,
         section: sectionVal,
         date: dateVal
     }));
+
+    const data = response.result.attendance_report;
 
     const tbody = document.getElementById("resultsBody");
     tbody.innerHTML = '';
@@ -773,7 +809,7 @@ async function submitUpdatedAttendance() {
 
     try {
 
-        const result = await postCall('/student', JSON.stringify({
+        const response = await postCall('/student', JSON.stringify({
             action: 'update_attendance',
             student_id: studentId,
             name: studentName,
@@ -783,12 +819,12 @@ async function submitUpdatedAttendance() {
             status: status
         }));
 
-        if (result.message) {
+        if (response.message) {
             message.style.color = 'green';
-            message.textContent = result.message;
+            message.textContent = response.message;
         } else {
             message.style.color = 'red';
-            message.textContent = result.error || "An unknown error occurred.";
+            message.textContent = response.error || "An unknown error occurred.";
         }
 
     } catch (error) {
@@ -807,7 +843,7 @@ async function loadTopAbsent(mode) {
         return;
     }
 
-    const data = await postCall('/student', JSON.stringify({
+    const response = await postCall('/student', JSON.stringify({
         action: 'top_absent_students',
         class: classVal,
         section: sectionVal,
@@ -820,6 +856,8 @@ async function loadTopAbsent(mode) {
 
     // Set Title
     title.textContent = mode === 'weekly' ? "Weekly Absent Report" : "Monthly Absent Report";
+
+    const data = response.result.absent_student;
 
     if (!data.length) {
         tbody.innerHTML = `<tr><td colspan="2">No data found</td></tr>`;
@@ -846,10 +884,12 @@ async function loadClassEnrichmentData() {
     const enrichment = document.getElementById('enrichmentSelect').value;
 
     try {
-        const data = await postCall('/student', JSON.stringify({
+        const response = await postCall('/student', JSON.stringify({
             action: 'class_enrichment_report',
             enrichment: enrichment
         }));
+
+        const data = response.result.enrichment_report;
 
         const table = document.getElementById('resultsTable');
         const tbody = document.getElementById('resultsBody');
@@ -898,10 +938,12 @@ async function loadEnrichmentClassData() {
     const classValue = document.getElementById('classSelect').value;
 
     try {
-        const data = await postCall('/student', JSON.stringify({
+        const response = await postCall('/student', JSON.stringify({
             action: 'enrichment_class_report',
             classnum: classValue
         }));
+
+        const data = response.result.enrichment_class_report;
 
         const table = document.getElementById('resultsTable');
         const tbody = document.getElementById('resultsBody');
@@ -950,10 +992,12 @@ async function loadClassCCAData() {
     const cca = document.getElementById('ccaSelect').value;
 
     try {
-        const data = await postCall('/student', JSON.stringify({
+        const response = await postCall('/student', JSON.stringify({
             action: 'class_cca_report',
             cca: cca
         }));
+
+        const data = response.result.cca_report;
 
         const table = document.getElementById('resultsTable');
         const tbody = document.getElementById('resultsBody');
@@ -1002,10 +1046,12 @@ async function loadCCAClassData() {
     const classValue = document.getElementById('classSelect').value;
 
     try {
-        const data = await postCall('/student', JSON.stringify({
+        const response = await postCall('/student', JSON.stringify({
             action: 'cca_class_report',
             classnum: classValue
         }));
+
+        const data = response.result.cca_class_report;
 
         const table = document.getElementById('resultsTable');
         const tbody = document.getElementById('resultsBody');

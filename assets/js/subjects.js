@@ -2,10 +2,12 @@
 async function retrieve_subject() {
     const subject_id = document.getElementById('searchID').value;
 
-    const data = await postCall('/subject', JSON.stringify({
+    const response = await postCall('/subject', JSON.stringify({
         action: 'retrieve',
         subject_id: subject_id
     }));
+
+    const data = response.result.subjects;
     
     const table = document.getElementById('resultsTable');
     const tbody = document.getElementById('resultsBody');
@@ -36,10 +38,13 @@ async function retrieve_subject() {
 
 //================= Subject Form Page ===========================
 async function populate_subject_form(subjectId) {
-    const data = await postCall('/subject', JSON.stringify({
+    const response = await postCall('/subject', JSON.stringify({
         action: 'retrieve',
         subject_id: subjectId
     }));
+
+    const data = response.result.subjects;
+
     if (data.length > 0) {
         const subject = data[0];
         document.getElementById('subject_name').value = subject.subject_name;
@@ -94,6 +99,7 @@ function handle_subject_form_submission(subjectId) {
         if (response) {
             message.style.color = response.error ? 'red' : 'green';
             message.innerText = response.message || response.error || "Operation complete.";
+            //  studentId is not defined
             if (!studentId && !response.error) {
                 form.reset();
             }
