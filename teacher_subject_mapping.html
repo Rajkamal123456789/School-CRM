@@ -1,47 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>School System</title>
-  <link rel="stylesheet" href="assets/styles/styles.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>School System</title>
+    <link rel="stylesheet" href="assets/styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="header"></div>
 
-  <div id="header"></div> 
+    <div class="layout">
+      <div id="navbar"></div>
 
-  <div class="layout">
-    <div id="navbar"></div>
-
-    <div class="main-content">
-      <div class="page-body" id="content">
-        <h2>Map Subjects to Teacher</h2>
-        <div id="subjectCardsContainer">Loading subjects...</div>
+      <div class="main-content">
+        <div class="page-body" id="content">
+          <h2>Map Subjects to Teacher</h2>
+          <div id="subjectCardsContainer">Loading subjects...</div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div id="footer"></div> 
+    <div id="footer"></div>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/teachers.js"></script>
-  <script src="assets/js/general.js"></script>
-  <script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/teachers.js"></script>
+    <script src="assets/js/general.js"></script>
+    <script>
+      includeHTML("navbar", "partials/navbar.html");
+      includeHTML("header", "partials/header.html");
+      includeHTML("footer", "partials/footer.html");
 
-    includeHTML("navbar", "partials/navbar.html");
-    includeHTML("header", "partials/header.html");
-    includeHTML("footer", "partials/footer.html");
+      const urlParams = new URLSearchParams(window.location.search);
+      const teacherId = urlParams.get("teacher_id");
+      const classLevels = urlParams.get("class_levels");
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const teacherId = urlParams.get("teacher_id");
-    const classLevels = urlParams.get("class_levels");
-
-    loadMappedSubjects(teacherId)
-    .then(data => {
-        const mappedSet = new Set(data.map(entry => `${entry.subject_id}-${entry.section}`));
-        loadSubjects(teacherId, classLevels, mappedSet);
-    });
-  </script>
-
-</body>
+      loadSubjects(teacherId, classLevels);
+    </script>
+  </body>
 </html>
