@@ -153,9 +153,8 @@ function handle_teacher_form_submission(teacherId) {
         message.style.color = response.error ? "red" : "green";
         message.innerText =
           response.message || response.error || "Operation complete.";
-        //  studentId is not defined
-        if (!studentId && !response.error) {
-          form.reset();
+        if (!response.error) {
+          document.getElementById("teacher_form").reset();
         }
       } else {
         message.style.color = "red";

@@ -1,62 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>School System</title>
-  <link rel="stylesheet" href="assets/styles/styles.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>School System</title>
+    <link rel="stylesheet" href="assets/styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="header"></div>
 
-  <div id="header"></div> 
+    <div class="layout">
+      <div id="navbar"></div>
 
-  <div class="layout">
-    <div id="navbar"></div>
+      <div class="main-content">
+        <div class="page-body" id="content">
+          <h2 id="title">Subject Creation Form</h2>
 
-    <div class="main-content">
-      <div class="page-body" id="content">
-        <h2 id="title"> Subject Creation Form </h2>
-
-        <form id="subjectForm">
-
+          <form id="subjectForm">
             <input type="hidden" id="subject_id" />
 
-            <label for="subject_name"> <span id="ast"> * </span> Enter The Subject Name: </label>
+            <label for="subject_name">
+              <span id="ast"> * </span> Enter The Subject Name:
+            </label>
             <input type="text" id="subject_name" required />
 
-            <label for="classnum"> <span id="ast"> * </span> Enter The Class: </label>
+            <label for="classnum">
+              <span id="ast"> * </span> Enter The Class:
+            </label>
             <input type="number" id="classnum" min="1" max="12" required />
 
             <div id="activeContainer"></div>
 
             <button type="submit" id="formButton">Submit</button>
-            
-        </form>
+          </form>
 
-        <p id="message"></p>
+          <p id="message"></p>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div id="footer"></div> 
+    <div id="footer"></div>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/general.js"></script>
-  <script src="assets/js/subjects.js"></script>
-  <script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/general.js"></script>
+    <script src="assets/js/subjects.js"></script>
+    <script>
+      includeHTML("navbar", "partials/navbar.html");
+      includeHTML("header", "partials/header.html");
+      includeHTML("footer", "partials/footer.html");
 
-    includeHTML("navbar", "partials/navbar.html");
-    includeHTML("header", "partials/header.html");
-    includeHTML("footer", "partials/footer.html");
+      let subject = new URLSearchParams(window.location.search).get("subject");
+      subject = subject ? JSON.parse(decodeURIComponent(subject)) : null;
+      const formButton = document.getElementById("formButton");
+      const activeContainer = document.getElementById("activeContainer");
 
-    const subjectId = new URLSearchParams(window.location.search).get('subject_id');
-    const formButton = document.getElementById('formButton');
-    const activeContainer = document.getElementById('activeContainer');
-
-    if (subjectId) {
-        document.getElementById('title').innerText = 'Subject Updation Form';
+      if (subject) {
+        document.getElementById("title").innerText = "Subject Updation Form";
         formButton.textContent = "Update subject";
-        document.getElementById('subject_id').value = subjectId;
+        document.getElementById("subject_id").value = subject.subject_id;
 
         activeContainer.innerHTML = `
             <label>Active:</label>
@@ -66,14 +70,10 @@
             </select>
         `;
 
-        populate_subject_form(subjectId);
-    }
+        populate_subject_form(subject);
+      }
 
-    handle_subject_form_submission(subjectId);
-
-  </script>
-
-</body>
+      handle_subject_form_submission(subject ? subject.subject_id : null);
+    </script>
+  </body>
 </html>
-
-

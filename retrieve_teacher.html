@@ -1,64 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>School System</title>
-  <link rel="stylesheet" href="assets/styles/styles.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>School System</title>
+    <link rel="stylesheet" href="assets/styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="header"></div>
 
-  <div id="header"></div> 
+    <div class="layout">
+      <div id="navbar"></div>
 
-  <div class="layout">
-    <div id="navbar"></div>
-
-    <div class="main-content">
-      <div class="page-body" id="content">
-        <h2> Display Teachers </h2>
-        <div id="searchBox">
-            Enter Teacher ID: <input type="number" id="searchID" />
+      <div class="main-content">
+        <div class="page-body" id="content">
+          <h2>Display Teachers</h2>
+          <div id="searchBox">
+            Enter Employee ID: <input type="number" id="searchID" />
             <button onclick="retrieve_teacher()">Search</button>
-        </div>
+          </div>
 
-        <div class="report-container">
+          <div class="report-container">
             <table id="resultsTable">
-                <thead>
-                    <tr>
-                        <th>Employee ID</th>
-                        <th>First Name</th>
-                        <th>Last Name</th>
-                        <th>City</th>
-                        <th>State</th>
-                        <th>Address</th>
-                        <th>Phone</th>
-                        <th>Email</th>
-                        <th>Experience</th>
-                        <th>Class Levels</th>
-                        <th>Subjects</th>
-                        <th>Edit</th>
-                        <th>Map</th>
-                    </tr>
-                </thead>
-                <tbody id="resultsBody"></tbody>
+              <thead>
+                <tr>
+                  <th>Employee ID</th>
+                  <th>First Name</th>
+                  <th>Last Name</th>
+                  <th>City</th>
+                  <th>State</th>
+                  <th>Address</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>Experience</th>
+                  <th>Class Levels</th>
+                  <th>Subjects</th>
+                  <th>Edit</th>
+                  <th>Map</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
             </table>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div id="footer"></div> 
+    <div id="footer"></div>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/teachers.js"> </script>
-  <script src="assets/js/general.js"> </script>
-  <script>
-
-    includeHTML("navbar", "partials/navbar.html");
-    includeHTML("header", "partials/header.html");
-    includeHTML("footer", "partials/footer.html");
-
-  </script>
-
-</body>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/teachers.js"></script>
+    <script src="assets/js/general.js"></script>
+    <script>
+      includeHTML("navbar", "partials/navbar.html");
+      includeHTML("header", "partials/header.html");
+      includeHTML("footer", "partials/footer.html");
+    </script>
+  </body>
 </html>
