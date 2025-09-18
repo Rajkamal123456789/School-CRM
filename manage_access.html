@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>School System</title>
+    <link rel="stylesheet" href="assets/styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        padding: 30px;
+      }
+
+      .card-container {
+        display: grid;
+        grid-template-columns: repeat(
+          auto-fill,
+          minmax(calc(33.333% - 20px), 1fr)
+        );
+        gap: 20px;
+        justify-items: center;
+      }
+
+      .card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        position: relative;
+        width: 100%;
+        max-width: minmax(calc(33.333% - 20px), 1fr);
+        box-sizing: border-box;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        gap: 10px;
+      }
+
+      .card-header input[type="checkbox"] {
+        width: auto;
+        flex-shrink: 0;
+        margin: 0;
+      }
+
+      .card-header i {
+        color: #007bff;
+        flex-shrink: 0;
+        font-size: 16px;
+      }
+
+      .card-header label {
+        flex-grow: 1;
+        margin: 0;
+      }
+
+      .card-list-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+        padding-left: 20px;
+        gap: 10px;
+      }
+
+      .card-list-item input[type="checkbox"] {
+        width: auto;
+        flex-shrink: 0;
+        margin: 0;
+        padding: 0;
+      }
+
+      .card-list-item label {
+        flex-grow: 1;
+        margin: 0;
+        font-weight: normal;
+      }
+
+      .card-footer {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .card-footer input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+      }
+
+      .card-footer label {
+        margin: 0;
+        margin-right: 8px;
+        padding: 0;
+        font-weight: normal;
+      }
+      .card-footer input[type="checkbox"] {
+        width: auto;
+        flex-shrink: 0;
+        margin: 0;
+        padding: 0;
+      }
+
+      .full-width-hr-container {
+        margin: 0 -20px;
+      }
+      .full-width-hr-container hr {
+        border: 0;
+        border-top: 1px solid #ccc;
+        margin: 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <div class="layout">
+      <div id="navbar"></div>
+
+      <div class="main-content">
+        <div class="page-body" id="content">
+          <h2>Manage Roles & Permissions</h2>
+
+          <form class="horizontalForm" id="markForm">
+            <div class="row form-group">
+              <div class="col-auto mb-2">
+                <label for="roles" class="required">Roles</label>
+                <select class="form-select" id="roles"></select>
+              </div>
+            </div>
+
+            <div class="form-group col-auto mb-2" style="align-self: flex-end">
+              <button id="load" type="submit">Get Permissions</button>
+            </div>
+          </form>
+
+          <div>
+            <div
+              class="card-container report-container"
+              id="permission_container"
+            ></div>
+            <div
+              class="form-group col-auto mb-2"
+              style="align-self: flex-end; padding-left: 50px"
+            >
+              <button id="submit" style="display: none" type="submit">
+                Save Permission
+              </button>
+            </div>
+          </div>
+
+          <!-- <div id="permission_container"></div> -->
+
+          <div id="message"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/manage_access.js"></script>
+    <script src="assets/js/general.js"></script>
+    <script>
+      includeHTML("navbar", "partials/navbar.html");
+      includeHTML("header", "partials/header.html");
+      includeHTML("footer", "partials/footer.html");
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const teacherInput = document.getElementById("teacher_id");
+        const subjectDropdown = document.getElementById("subject_dropdown");
+        const examTypeDropdown = document.getElementById("exam_type");
+
+        if (teacherInput) {
+          teacherInput.addEventListener("change", loadSubjects);
+        }
+
+        if (subjectDropdown) {
+          subjectDropdown.addEventListener("change", () => {
+            loadExamTypes(); // will reset exam type dropdown
+            loadTestNumbers(); // adjust test number range
+          });
+        }
+
+        if (examTypeDropdown) {
+          examTypeDropdown.addEventListener("change", () => {
+            loadTestNumbers(); // refresh limits if test type changes
+            loadMarks(); // update max mark logic
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
