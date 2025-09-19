@@ -1,16 +1,17 @@
 /* General layout */
-html, body {
+html,
+body {
   font-family: Arial, sans-serif;
   background-color: #f2f2f2;
   margin: 0;
   padding: 0;
-  min-height: 100vh;    
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
 h2 {
-    text-align: center;
+  text-align: center;
 }
 
 .layout {
@@ -21,7 +22,8 @@ h2 {
 }
 
 /* Header and Footer Styling */
-header, footer {
+header,
+footer {
   background-color: #2a2a2a;
   color: white;
   font-weight: bold;
@@ -72,12 +74,11 @@ footer {
   flex-direction: column;
   padding-top: 20px;
   box-sizing: border-box;
-  height: 100%; 
-  max-height: none;     
+  height: 100%;
+  max-height: none;
   overflow-y: auto;
   flex-shrink: 0;
 }
-
 
 .menu-bar a {
   padding: 16px 20px;
@@ -102,315 +103,341 @@ footer {
 
 /* Welcome Page Styling */
 .home-container {
-    text-align: center;
-    padding: 40px;
-    background-color: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    max-width: 600px;
-    margin: 100px auto;
+  text-align: center;
+  padding: 40px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  margin: 100px auto;
 }
 
 .home-title {
-    font-size: 32px;
-    font-weight: bold;
-    color: #222;
-    margin-bottom: 20px;
+  font-size: 32px;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 20px;
 }
 
 .home-subtext {
-    font-size: 18px;
-    color: #555;
+  font-size: 18px;
+  color: #555;
 }
 
 /* Common form styling */
 form {
-    max-width: 500px;
-    margin: auto;
-    background: white;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
 
 label {
-    display: block;
-    margin-top: 15px;
-    font-weight: bold;
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
 }
 
-input, select {
-    width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    box-sizing: border-box;
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  box-sizing: border-box;
 }
 
 button {
-    margin-top: 20px;
-    padding: 12px;
-    background-color: black;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
+  margin-top: 20px;
+  padding: 12px;
+  background-color: black;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
 }
 
 button:hover {
-    background-color: #333;
+  background-color: #333;
 }
 
 button:active {
-    background-color: gray;
-    color: black;
+  background-color: gray;
+  color: black;
 }
 
-#message, #response {
-    text-align: center;
-    font-weight: bold;
-    margin-top: 20px;
+.btn-secondary {
+  background-color: #e0e0e0;
+  color: #222;
+  border: 1px solid #bbb;
+}
+
+.btn-secondary:hover {
+  background-color: #cccccc;
+  color: #111;
+}
+
+.btn-secondary:active {
+  background-color: #b0b0b0;
+  color: #000;
+}
+
+#message,
+#response {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 20px;
 }
 
 #ast {
-    color: red;
-    font-size: 12px;
+  color: red;
+  font-size: 12px;
 }
 
 /* Table layout for retrieval */
-table, th, td {
-    border: 1px solid black;
-    padding: 8px;
-    border-collapse: collapse;
-    font-size: 16px;
+table,
+th,
+td {
+  border: 1px solid black;
+  padding: 8px;
+  border-collapse: collapse;
+  font-size: 16px;
 }
 
-th, td {
-    vertical-align: top;
-    overflow-wrap: break-word;
+th,
+td {
+  vertical-align: top;
+  overflow-wrap: break-word;
 }
 
 table {
-    width: 100%;
-    display: none;
-    margin-top: 20px;
-    table-layout: auto;
+  width: 100%;
+  display: none;
+  margin-top: 20px;
+  table-layout: auto;
 }
 
 th {
-    background-color: #ddd;
+  background-color: #ddd;
 }
 
 /* Buttons in rows */
-.edit-button, .map-button {
-    display: inline-block;
-    background-color: black;
-    color: white;
-    padding: 6px 14px;
-    font-size: 14px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: background-color 0.3s, color 0.3s;
+.edit-button,
+.map-button {
+  display: inline-block;
+  background-color: black;
+  color: white;
+  padding: 6px 14px;
+  font-size: 14px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s, color 0.3s;
 }
 
-.edit-button:hover, .map-button:hover {
-    opacity: 0.85;
+.edit-button:hover,
+.map-button:hover {
+  opacity: 0.85;
 }
 
-.edit-button:active, .map-button:active {
-    background-color: gray;
-    color: black;
+.edit-button:active,
+.map-button:active {
+  background-color: gray;
+  color: black;
 }
 
 /* Search Box */
 #searchBox {
-    max-width: 400px;
-    margin: 0 auto;
-    text-align: center;
-    margin-bottom: 20px;
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 20px;
 }
 
 #searchID {
-    padding: 8px;
-    width: 150px;
-    font-size: 16px;
+  padding: 8px;
+  width: 150px;
+  font-size: 16px;
 }
 
 /*subject-card*/
 .subject-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border: 1px solid #ccc;
-    padding: 12px;
-    margin-bottom: 10px;
-    background-color: #fff;
-    border-radius: 5px;
-    flex-wrap: wrap;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #ccc;
+  padding: 12px;
+  margin-bottom: 10px;
+  background-color: #fff;
+  border-radius: 5px;
+  flex-wrap: wrap;
 }
 
 .subject-info {
-    flex-grow: 1;
-    margin-right: 10px;
+  flex-grow: 1;
+  margin-right: 10px;
 }
 
 .section-checkboxes {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-right: 10px;
 }
 
 .section-checkboxes label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: bold;
-    font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+  font-size: 14px;
 }
 
 .subject-card button {
-    padding: 6px 12px;
-    font-weight: bold;
-    background-color: black;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    white-space: nowrap;
+  padding: 6px 12px;
+  font-weight: bold;
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 .subject-card .added-button {
-    background-color: #4CAF50;
-    color: white;
+  background-color: #4caf50;
+  color: white;
 }
 
 .tick-icon {
-    color: green;
-    font-size: 18px;
-    margin-left: 5px;
+  color: green;
+  font-size: 18px;
+  margin-left: 5px;
 }
 
 .subject-card button:hover {
-    opacity: 0.9;
+  opacity: 0.9;
 }
 
 #subjectCardsContainer {
-    width: 95%;
-    max-width: 800px;
-    margin: 0 auto;
+  width: 95%;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
 /*student-cards*/
 #studentCardsContainer {
-    width: 95%;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  width: 95%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .student-card {
-    display: flex;
-    align-items: center;
-    padding: 12px 16px;
-    background-color: #f9f9f9;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    box-sizing: border-box;
-    justify-content: flex-start;
-    gap: 20px; 
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-sizing: border-box;
+  justify-content: flex-start;
+  gap: 20px;
 }
 
 .student-card strong {
-    width: 150px; 
-    font-size: 15px;
-    display: inline-block;
+  width: 150px;
+  font-size: 15px;
+  display: inline-block;
 }
 
 .student-card h3 {
-    margin: 0 0 10px;
-    font-size: 1.1em;
+  margin: 0 0 10px;
+  font-size: 1.1em;
 }
 
 .student-card input {
-    flex: 1;
-    width: 100%;
-    padding: 6px;
-    font-size: 1em;
-    margin-left: 30px;
+  flex: 1;
+  width: 100%;
+  padding: 6px;
+  font-size: 1em;
+  margin-left: 30px;
 }
 
 /* Submit Button */
 #submitBtn {
-    padding: 10px 20px;
-    font-size: 16px;
-    margin-top: 15px;
-    cursor: pointer;
+  padding: 10px 20px;
+  font-size: 16px;
+  margin-top: 15px;
+  cursor: pointer;
 }
 
 #submitBtn.submitted {
-    background-color: green;
-    color: white;
-    cursor: not-allowed;
+  background-color: green;
+  color: white;
+  cursor: not-allowed;
 }
 
 /* Horizontal form styling */
 .horizontalForm {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 20px;
-    max-width: 1250px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  max-width: 1250px;
 }
 
 /* Ensures labels and inputs align nicely */
 .horizontalForm label {
-    white-space: nowrap;
+  white-space: nowrap;
 }
 
 .form-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .mark-input {
-    width: 80px;
-    padding: 6px;
+  width: 80px;
+  padding: 6px;
 }
 
 .horizontalForm .form-group label {
-    white-space: nowrap;
-    font-weight: bold;
+  white-space: nowrap;
+  font-weight: bold;
 }
 
 .horizontalForm .form-group input {
-    width: 80px;
+  width: 80px;
 }
 
-.horizontalForm .form-group input, select, button {
-    padding: 6px 10px;
-    font-size: 14px;
+.horizontalForm .form-group input,
+select,
+button {
+  padding: 6px 10px;
+  font-size: 14px;
 }
 
 hr {
-    margin: 30px 0;
+  margin: 30px 0;
 }
 
 #load {
-    margin-top: 0px;
-    height: 35px;
+  margin-top: 0px;
+  height: 35px;
 }
 
 /* Fix card alignment */
 #attendanceCardsContainer {
-    width: 95%;
-    margin: 0 auto;
+  width: 95%;
+  margin: 0 auto;
 }
 
 .attendance-student-card {
@@ -422,7 +449,7 @@ hr {
   border-radius: 8px;
   background-color: white;
   margin-bottom: 10px;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   height: 15px;
 }
 
@@ -460,7 +487,10 @@ hr {
 .attendance-slider {
   position: absolute;
   cursor: pointer;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background-color: #ccc;
   transition: 0.4s;
   border-radius: 24px;
@@ -479,7 +509,7 @@ hr {
 }
 
 .attendance-toggle-switch input:checked + .attendance-slider {
-  background-color: #4CAF50;
+  background-color: #4caf50;
 }
 
 .attendance-toggle-switch input:checked + .attendance-slider::before {
@@ -491,84 +521,84 @@ hr {
   font-weight: bold;
   font-size: 16px;
   color: #333;
-  line-height: 1;  
+  line-height: 1;
   display: flex;
   align-items: center;
 }
 
 /* Summary section styling */
 #summary {
-    text-align: center;
-    margin-top: 30px;
+  text-align: center;
+  margin-top: 30px;
 }
 
 #summary p {
-    font-size: 16px;
-    margin: 10px 0;
+  font-size: 16px;
+  margin: 10px 0;
 }
 
 #submitAttendanceBtn {
-    padding: 10px 20px;
-    font-size: 16px;
-    font-weight: bold;
-    background-color: black;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    margin-top: 20px;
-    cursor: pointer;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  margin-top: 20px;
+  cursor: pointer;
 }
 
 #submitAttendanceBtn:disabled {
-    background-color: green;
-    color: white;
-    cursor: not-allowed;
+  background-color: green;
+  color: white;
+  cursor: not-allowed;
 }
 
 .separator-row td {
-    border: solid black;
+  border: solid black;
 }
 
 /* Activity Search Styling */
 
 .activity-search-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .activity-search-row label {
-    font-size: 16px;
-    font-weight: bold;
-    white-space: nowrap;
+  font-size: 16px;
+  font-weight: bold;
+  white-space: nowrap;
 }
 
 .activity-search-row select {
-    width: auto;
-    min-width: 150px;
-    max-width: 200px;
-    padding: 8px 10px;
-    font-size: 16px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
+  width: auto;
+  min-width: 150px;
+  max-width: 200px;
+  padding: 8px 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
 }
 
 .activity-search-row button {
-    padding: 8px 16px;
-    font-size: 16px;
-    font-weight: bold;
-    background-color: black;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: background-color 0.3s;
+  padding: 8px 16px;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
 }
 
 .activity-search-row button:hover {
-    background-color: #333;
+  background-color: #333;
 }
 
 /* Result Table Styling */
@@ -585,7 +615,8 @@ hr {
   table-layout: auto;
 }
 
-#resultsTable th, #resultsTable td {
+#resultsTable th,
+#resultsTable td {
   border: 1px solid #ccc;
   padding: 12px;
   text-align: left;
@@ -597,7 +628,3 @@ hr {
 #resultsTable th {
   background-color: #ddd;
 }
-
-
-
-

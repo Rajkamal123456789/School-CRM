@@ -3,6 +3,11 @@ let getPermissionsButton = document.getElementById("load");
 let permissionContainer = document.getElementById("permission_container");
 let submitButton = document.getElementById("submit");
 
+roles.addEventListener("change", (event) => {
+  permissionContainer.innerHTML = "";
+  submitButton.style.display = "none";
+});
+
 getPermissionsButton.addEventListener("click", async (event) => {
   event.preventDefault();
   let selectedRole = roles.value;
@@ -71,8 +76,92 @@ let menuItems = [
     dropdown: true,
     items: [
       {
+        href: "/manage_roles.html",
+        text: "Manage Roles",
+      },
+      {
         href: "/manage_access.html",
-        text: "Manage Roles & Permissions",
+        text: "Manage Permissions",
+      },
+    ],
+  },
+  {
+    text: "Attendance",
+    icon: "fas fa-pager",
+    dropdown: true,
+    items: [
+      {
+        href: "/student_attendance.html",
+        text: "Submit Student Attendance",
+      },
+      {
+        href: "/attendance_report.html",
+        text: "Attendance Report",
+      },
+    ],
+  },
+  {
+    text: "Reports",
+    icon: "fas fa-pager",
+    dropdown: true,
+    items: [
+      {
+        href: "/class_enrichment.html",
+        text: "Class List for Enrichment Activity",
+      },
+      {
+        href: "/enrichment_class.html",
+        text: "Enrichment List for Class",
+      },
+      {
+        href: "/class_cca.html",
+        text: "Class List for CCA",
+      },
+      {
+        href: "/cca_class.html",
+        text: "CCA List for Class",
+      },
+    ],
+  },
+  {
+    text: "Subject Management",
+    icon: "fas fa-pager",
+    dropdown: true,
+    items: [
+      {
+        href: "/subject_form.html",
+        text: "Create Subject",
+      },
+      {
+        href: "/retrieve_subject.html",
+        text: "Retrieve Subject",
+      },
+      {
+        href: "/teacher_subject_mapping.html",
+        text: "Map Subjects to Teacher",
+      },
+    ],
+  },
+  {
+    text: "User Management",
+    icon: "fas fa-pager",
+    dropdown: true,
+    items: [
+      {
+        href: "/teacher_form.html",
+        text: "Create Teacher",
+      },
+      {
+        href: "/retrieve_teacher.html",
+        text: "Retrieve Teachers",
+      },
+      {
+        href: "/student_form.html",
+        text: "Create Students",
+      },
+      {
+        href: "/retrieve_student.html",
+        text: "Retrieve Students",
       },
     ],
   },
@@ -208,7 +297,7 @@ function displayPermissions(permission) {
       updateDropdownState(index);
     }
 
-    if (permission.length > 0) {
+    if (permission && permission.length > 0) {
       permission.forEach((perm) => {
         if (perm.text === item.text) {
           if (perm.asDropdown) {

@@ -9,12 +9,6 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
     <style>
-      body {
-        font-family: Arial, sans-serif;
-        background: #f5f5f5;
-        padding: 30px;
-      }
-
       .card-container {
         display: grid;
         grid-template-columns: repeat(
@@ -34,6 +28,7 @@
         width: 100%;
         max-width: minmax(calc(33.333% - 20px), 1fr);
         box-sizing: border-box;
+        height: fit-content;
       }
 
       .card-header {
@@ -123,7 +118,7 @@
 
       <div class="main-content">
         <div class="page-body" id="content">
-          <h2>Manage Roles & Permissions</h2>
+          <h2>Manage Permissions</h2>
 
           <form class="horizontalForm" id="markForm">
             <div class="row form-group">

@@ -1,3 +1,4 @@
+let roles = document.getElementById("roles");
 //================ Retrieve Teacher Page ==========================
 async function retrieve_teacher() {
   const teacher_id = document.getElementById("searchID").value;
@@ -35,14 +36,14 @@ async function retrieve_teacher() {
                     <td>${teacher.subjects_taught}</td>
                     <td>
                         <a href="teacher_form.html?teacher_id=${
-                          teacher.teacher_id
+                          teacher.employee_id
                         }" class="edit-button">
                             <i class="fa-solid fa-pen-to-square"></i> Edit
                         </a>
                     </td>
                     <td>
                         <a class="edit-button" href="teacher_subject_mapping.html?teacher_id=${
-                          teacher.teacher_id
+                          teacher.employee_id
                         }&class_levels=${encodeURIComponent(
           teacher.class_levels
         )}">
@@ -97,6 +98,7 @@ async function populate_teacher_form(teacherId) {
     document.getElementById("class_levels").value = teacher.class_levels || "";
     document.getElementById("subjects_taught").value =
       teacher.subjects_taught || "";
+    document.getElementById("roles").value = teacher.permission || "";
     document.getElementById("active").value = teacher.active ? "1" : "0";
   } else {
     const message = document.getElementById("message");
@@ -139,6 +141,7 @@ function handle_teacher_form_submission(teacherId) {
         class_levels: document.getElementById("class_levels").value || null,
         subjects_taught:
           document.getElementById("subjects_taught").value || null,
+        permission: document.getElementById("roles").value || null,
       };
 
       if (teacherId) {
@@ -332,4 +335,31 @@ async function mapSubject(teacherId, subjectId) {
   } else {
     alert(response.error || "Failed to update mapping.");
   }
+}
+
+async function getRoles() {
+  try {
+    const response = await postCall(
+      "/teacher",
+      JSON.stringify({
+        action: "get_roles",
+      })
+    );
+
+    const data = response.result.roles;
+    disaplayRole(data);
+  } catch (error) {
+    console.error("Error fetching roles:", error);
+    alert(error);
+    return null;
+  }
+}
+
+function disaplayRole(data) {
+  let roleOptions = `<option value="" disabled selected>Select Role</option>`;
+  roles.innerHTML = roleOptions;
+  data.forEach((role) => {
+    roleOptions += `<option value="${role.role}">${role.role}</option>`;
+  });
+  roles.innerHTML = roleOptions;
 }

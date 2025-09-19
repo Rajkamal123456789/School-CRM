@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>School System</title>
+    <link rel="stylesheet" href="assets/styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <div class="layout">
+      <div id="navbar"></div>
+
+      <div class="main-content" style="display: block" id="role_management">
+        <div class="page-body" id="content">
+          <h2>Manage Roles</h2>
+
+          <form class="horizontalForm" id="markForm">
+            <div class="form-group col-auto" style="align-self: flex-end">
+              <button id="add_role" type="submit" style="margin-top: 0%">
+                Add Role
+              </button>
+            </div>
+          </form>
+
+          <div class="report-container">
+            <table id="resultsTable">
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>Edit</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-content" style="display: none" id="role_form">
+        <div class="page-body" id="content">
+          <h2 id="title">Role Creation Form</h2>
+
+          <form id="roleForm">
+            <input type="hidden" id="old_role" />
+
+            <label for="role_name">
+              <span id="ast"> * </span> Enter The Role Name:
+            </label>
+            <input type="text" id="role_name" required />
+
+            <div id="activeContainer"></div>
+
+            <button type="submit" id="formButton">Submit</button>
+            <button type="button" class="btn btn-secondary" id="cancel_button">
+              Cancel
+            </button>
+          </form>
+
+          <p id="message"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/manage_roles.js"></script>
+    <script src="assets/js/general.js"></script>
+    <script>
+      includeHTML("navbar", "partials/navbar.html");
+      includeHTML("header", "partials/header.html");
+      includeHTML("footer", "partials/footer.html");
+    </script>
+  </body>
+</html>
