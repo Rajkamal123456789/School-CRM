@@ -36,7 +36,23 @@
             <input type="text" id="user_id" required />
             <label for="password"> <span id="ast"> * </span> Password </label>
             <input type="password" id="password" required />
-            <button type="button" id="form_submit">Login</button>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <button type="button" id="form_submit">Login</button>
+              <button
+                type="button"
+                class="btn-secondary"
+                id="show_reset"
+                style="margin-left: auto"
+              >
+                Reset Password
+              </button>
+            </div>
           </form>
           <form id="reset_form" style="display: none">
             <h1>Reset password</h1>
@@ -105,9 +121,24 @@
                 autocomplete="on"
               />
             </div>
-            <div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
               <button id="reset_button" type="button">Change Password</button>
+              <button
+                type="button"
+                class="btn-secondary"
+                id="cancel_button"
+                style="margin-left: auto"
+              >
+                Cancel
+              </button>
             </div>
+            <div></div>
           </form>
         </div>
       </div>

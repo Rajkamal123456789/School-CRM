@@ -9,6 +9,8 @@ var newPassword = document.getElementById("new_password");
 var confirmPassword = document.getElementById("confirm_password");
 var oldPassword = document.getElementById("old_password");
 var resetBtn = document.getElementById("reset_button");
+var showReset = document.getElementById("show_reset");
+var cancelButton = document.getElementById("cancel_button");
 
 let logoutDiv = document.getElementsByClassName("header-logout");
 
@@ -28,6 +30,16 @@ submitBtn.addEventListener("click", () => {
     return;
   }
   login();
+});
+
+showReset.addEventListener("click", () => {
+  loginForm.style.display = "none";
+  resetForm.style.display = "block";
+});
+
+cancelButton.addEventListener("click", () => {
+  loginForm.style.display = "block";
+  resetForm.style.display = "none";
 });
 
 resetBtn.addEventListener("click", () => {
