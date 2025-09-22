@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>School System</title>
+    <link rel="stylesheet" href="assets/styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <style>
+    :root,
+    [data-bs-theme="light"] {
+      --bs-success-rgb: 25, 135, 84;
+      --bs-danger-rgb: 220, 53, 69;
+      --bs-text-opacity: 1;
+    }
+    .text-success {
+      color: rgba(var(--bs-success-rgb), var(--bs-text-opacity)) !important;
+    }
+
+    .text-danger {
+      color: rgba(var(--bs-danger-rgb), var(--bs-text-opacity)) !important;
+    }
+  </style>
+  <body>
+    <div id="header"></div>
+    <div class="layout">
+      <div id="navbar"></div>
+      <div class="main-content">
+        <div class="page-body" id="content">
+          <h2 id="title">Login</h2>
+          <form id="login_form" action="#">
+            <label for="user_id"> <span id="ast"> * </span> User ID </label>
+            <input type="text" id="user_id" required />
+            <label for="password"> <span id="ast"> * </span> Password </label>
+            <input type="password" id="password" required />
+            <button type="button" id="form_submit">Login</button>
+          </form>
+          <form id="reset_form" style="display: none">
+            <h1>Reset password</h1>
+            <div>
+              <label for="rf_user_id">User ID</label>
+              <input id="rf_user_id" name="user_id" required />
+            </div>
+            <div>
+              <div>
+                <label for="old_password">Old Password</label>
+              </div>
+              <input
+                id="old_password"
+                type="password"
+                name="old_password"
+                required=""
+                minlength="8"
+                autocomplete="on"
+              />
+            </div>
+            <div>
+              <div>
+                <label for="new_password">New Password</label>
+              </div>
+              <input
+                id="new_password"
+                type="password"
+                name="password_new"
+                required=""
+                minlength="8"
+                autocomplete="on"
+              />
+              <div>
+                <span id="eight_char"
+                  ><i class="fas fa-times text-danger"></i> Password should be
+                  minimum 8 characters<br
+                /></span>
+                <span id="one_symbol"
+                  ><i class="fas fa-times text-danger"></i> Should have atleast
+                  one symbol<br
+                /></span>
+                <span id="one_upper_case"
+                  ><i class="fas fa-times text-danger"></i> Should have one
+                  upper case letter<br
+                /></span>
+                <span id="one_lower_case"
+                  ><i class="fas fa-times text-danger"></i> Should have a lower
+                  case letter<br
+                /></span>
+                <span id="one_number"
+                  ><i class="fas fa-times text-danger"></i> Should have one
+                  number<br
+                /></span>
+              </div>
+            </div>
+            <div>
+              <div>
+                <label for="confirm_password">Confirm Password</label>
+              </div>
+              <input
+                id="confirm_password"
+                type="password"
+                name="password_confirm"
+                required=""
+                minlength="8"
+                autocomplete="on"
+              />
+            </div>
+            <div>
+              <button id="reset_button" type="button">Change Password</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div id="footer"></div>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/general.js"></script>
+    <script src="assets/js/login.js"></script>
+    <script>
+      includeHTML("header", "partials/header.html");
+      includeHTML("footer", "partials/footer.html");
+    </script>
+  </body>
+</html>

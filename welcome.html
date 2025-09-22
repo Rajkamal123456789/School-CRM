@@ -1,39 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>School System</title>
-  <link rel="stylesheet" href="assets/styles/styles.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>School System</title>
+    <link rel="stylesheet" href="assets/styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="header"></div>
 
-  <div id="header"></div> 
+    <div class="layout">
+      <div id="navbar"></div>
 
-  <div class="layout">
-    <div id="navbar"></div>
-
-    <div class="main-content">
-      <div class="page-body" id="content">
-        <div class="home-container">
-          <div class="home-title">Welcome to the Management System</div>
-          <div class="home-subtext">Select an option from the left menu to get started.</div>
+      <div class="main-content">
+        <div class="page-body" id="content">
+          <div class="home-container">
+            <div class="home-title">Welcome to the Management System</div>
+            <div class="home-subtext">
+              Select an option from the left menu to get started.
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div id="footer"></div> 
-
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/general.js"></script>
-  <script>
-
-    includeHTML("navbar", "partials/navbar.html");
-    includeHTML("header", "partials/header.html");
-    includeHTML("footer", "partials/footer.html");
-
-  </script>
-
-</body>
+    <div id="footer"></div>
+    <script src="assets/js/menu_items.js"></script>
+    <script src="assets/js/check_auth.js"></script>
+    <script src="assets/js/general.js"></script>
+    <script>
+      includeHTML("navbar", "partials/navbar.html");
+      includeHTML("header", "partials/header.html");
+      includeHTML("footer", "partials/footer.html");
+    </script>
+    <script src="assets/js/config.js"></script>
+  </body>
 </html>

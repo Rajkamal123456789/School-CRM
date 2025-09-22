@@ -6,7 +6,7 @@ async function includeHTML(id, file) {
     document.getElementById(id).innerHTML = html;
   } catch (err) {
     document.getElementById(id).innerHTML = `<p>Error loading ${file}</p>`;
-    console.error('Error including HTML:', file, err);
+    console.error("Error including HTML:", file, err);
   }
 }
 
@@ -42,43 +42,63 @@ async function postCall(endPoint, data) {
 
 function postCallPreProcess(functionName) {
   // Student functions
-  if (
-    functionName == "/student"
-  ) {
+  if (functionName == "/student") {
     return studentEndPoint;
   }
   // Subject functions
-  else if (
-    functionName == "/subject"
-  ) {
+  else if (functionName == "/subject") {
     return subjectEndPoint;
   }
-   // Teacher functions
-  else if (
-    functionName == "/teacher"
-  ) {
+  // Teacher functions
+  else if (functionName == "/teacher") {
     return teacherEndPoint;
-  } 
+  }
   // TODO delete ths later
   else return "";
   // else return mainEndPoint;
 }
 
 // ========== Handle browser back/forward navigation ==========
-window.addEventListener('popstate', async (event) => {
-  const page = event.state?.page || location.pathname.split('/').pop();
-  if (page && page !== 'welcome.html') {
+window.addEventListener("popstate", async (event) => {
+  const page = event.state?.page || location.pathname.split("/").pop();
+  if (page && page !== "welcome.html") {
     try {
       const response = await fetch(page);
       const html = await response.text();
-      document.getElementById('content').innerHTML = html;
+      document.getElementById("content").innerHTML = html;
 
-      if (typeof runPageScript === 'function') {
+      if (typeof runPageScript === "function") {
         runPageScript(page);
       }
     } catch (err) {
-      document.getElementById('content').innerHTML = '<p>Error loading page.</p>';
-      console.error('Popstate load error:', err);
+      document.getElementById("content").innerHTML =
+        "<p>Error loading page.</p>";
+      console.error("Popstate load error:", err);
     }
   }
 });
+
+function sanitizeInput(input) {
+  let regex = /[&<>"'/]/g;
+
+  let sanitizedInput = input.replace(regex, function (match) {
+    switch (match) {
+      case "&":
+        return "&amp;";
+      case "<":
+        return "&lt;";
+      case ">":
+        return "&gt;";
+      case '"':
+        return "&quot;";
+      case "'":
+        return "&#x27;";
+      case "/":
+        return "&#x2F;";
+      default:
+        return match;
+    }
+  });
+
+  return sanitizedInput.trim();
+}

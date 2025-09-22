@@ -64,7 +64,7 @@ async function saveRole() {
         action: action,
         role: roleName.value,
         old_role: oldRoleName.value,
-        staff_id: 12345, // Replace with actual staff ID if needed
+        staff_id: loggedInUser.user_id,
       })
     );
 

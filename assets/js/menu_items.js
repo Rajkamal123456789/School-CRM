@@ -1,0 +1,97 @@
+let menuItems = [
+  {
+    text: "Roles & Permissions",
+    icon: "fas fa-pager",
+    dropdown: true,
+    items: [
+      {
+        href: "/manage_roles.html",
+        text: "Manage Roles",
+      },
+      {
+        href: "/manage_access.html",
+        text: "Manage Permissions",
+      },
+    ],
+  },
+  {
+    text: "User Management",
+    icon: "fas fa-pager",
+    dropdown: true,
+    items: [
+      {
+        href: "/teacher_form.html",
+        text: "Create Teacher",
+      },
+      {
+        href: "/retrieve_teacher.html",
+        text: "Retrieve Teachers",
+      },
+      {
+        href: "/student_form.html",
+        text: "Create Students",
+      },
+      {
+        href: "/retrieve_student.html",
+        text: "Retrieve Students",
+      },
+    ],
+  },
+  {
+    text: "Subject Management",
+    icon: "fas fa-pager",
+    dropdown: true,
+    items: [
+      {
+        href: "/subject_form.html",
+        text: "Create Subject",
+      },
+      {
+        href: "/retrieve_subject.html",
+        text: "Retrieve Subject",
+      },
+      {
+        href: "/teacher_subject_mapping.html",
+        text: "Map Subjects to Teacher",
+      },
+    ],
+  },
+  {
+    text: "Attendance",
+    icon: "fas fa-pager",
+    dropdown: true,
+    items: [
+      {
+        href: "/student_attendance.html",
+        text: "Submit Student Attendance",
+      },
+      {
+        href: "/attendance_report.html",
+        text: "Attendance Report",
+      },
+    ],
+  },
+  {
+    text: "Reports",
+    icon: "fas fa-pager",
+    dropdown: true,
+    items: [
+      {
+        href: "/class_enrichment.html",
+        text: "Class List for Enrichment Activity",
+      },
+      {
+        href: "/enrichment_class.html",
+        text: "Enrichment List for Class",
+      },
+      {
+        href: "/class_cca.html",
+        text: "Class List for CCA",
+      },
+      {
+        href: "/cca_class.html",
+        text: "CCA List for Class",
+      },
+    ],
+  },
+];

@@ -1,24 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>School System</title>
-  <link rel="stylesheet" href="assets/styles/styles.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>School System</title>
+    <link rel="stylesheet" href="assets/styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="header"></div>
 
-  <div id="header"></div> 
+    <div class="layout">
+      <div id="navbar"></div>
 
-  <div class="layout">
-    <div id="navbar"></div>
-
-    <div class="main-content">
-      <div class="page-body" id="content">
-        <h2 id="title"> Student Creation Form </h2>
-        <form id="studentForm">
+      <div class="main-content">
+        <div class="page-body" id="content">
+          <h2 id="title">Student Creation Form</h2>
+          <form id="studentForm">
             <input type="hidden" id="student_id" />
-            
+
             <label><span id="ast">*</span> Admission Number:</label>
             <input type="number" id="adm" required />
 
@@ -27,10 +29,10 @@
 
             <label><span id="ast">*</span> Gender:</label>
             <select id="gender">
-                <option value="" disabled selected>Select Gender</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Other">Other</option>
+              <option value="" disabled selected>Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
             </select>
 
             <label><span id="ast">*</span> Date of Birth:</label>
@@ -41,15 +43,15 @@
 
             <label><span id="ast">*</span> Blood Group:</label>
             <select id="blood_group">
-                <option value="" disabled selected>Select Blood Group</option>
-                <option value="A+ve">A+ve</option>
-                <option value="B+ve">B+ve</option>
-                <option value="AB+ve">AB+ve</option>
-                <option value="O+ve">O+ve</option>
-                <option value="A-ve">A-ve</option>
-                <option value="B-ve">B-ve</option>
-                <option value="AB-ve">AB-ve</option>
-                <option value="O-ve">O-ve</option>
+              <option value="" disabled selected>Select Blood Group</option>
+              <option value="A+ve">A+ve</option>
+              <option value="B+ve">B+ve</option>
+              <option value="AB+ve">AB+ve</option>
+              <option value="O+ve">O+ve</option>
+              <option value="A-ve">A-ve</option>
+              <option value="B-ve">B-ve</option>
+              <option value="AB-ve">AB-ve</option>
+              <option value="O-ve">O-ve</option>
             </select>
 
             <label>Father's Phone Number:</label>
@@ -71,102 +73,109 @@
             <input type="email" id="memail" />
 
             <label> <span id="ast">*</span> EMIS Number:</label>
-            <input type="number" id="emis" required/>
+            <input type="number" id="emis" required />
 
             <label> <span id="ast">*</span> Aadhar Number:</label>
-            <input type="number" id="aadhar" required/>
+            <input type="number" id="aadhar" required />
 
             <label><span id="ast">*</span> Class:</label>
-            <input type="number" id="class" min="1" max="12" required onchange="updateEnrichmentOptions(); updateLangOptions()" />
+            <input
+              type="number"
+              id="class"
+              min="1"
+              max="12"
+              required
+              onchange="updateEnrichmentOptions(); updateLangOptions()"
+            />
 
             <label><span id="ast">*</span> Section:</label>
             <input type="text" id="section" maxlength="1" required />
 
             <label> House:</label>
             <select id="house">
-                <option value="" disabled selected>Select House</option>
-                <option value="Sky">Sky</option>
-                <option value="Sun">Sun</option>
-                <option value="Earth">Earth</option>
-                <option value="Fire">Fire</option>
+              <option value="" disabled selected>Select House</option>
+              <option value="Sky">Sky</option>
+              <option value="Sun">Sun</option>
+              <option value="Earth">Earth</option>
+              <option value="Fire">Fire</option>
             </select>
 
             <label> Language 2:</label>
             <select id="lang2">
-                <option value="" disabled selected>Select Language 2</option>
-                <option value="Hindi">Hindi</option>
-                <option value="Tamil">Tamil</option>
+              <option value="" disabled selected>Select Language 2</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Tamil">Tamil</option>
             </select>
 
             <label>Language 3:</label>
             <select id="lang3">
-                <option value="" disabled selected>Select Language 3</option>
-                <option value="Hindi">Hindi</option>
-                <option value="Tamil">Tamil</option>
+              <option value="" disabled selected>Select Language 3</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Tamil">Tamil</option>
             </select>
 
             <label id="enrichLabel"> Enrichment:</label>
             <select id="enrichment">
-                <option value="" disabled selected>Select Enrichment</option>
+              <option value="" disabled selected>Select Enrichment</option>
             </select>
 
             <label id="ccaLabel"> CCA:</label>
             <select id="cca">
-                <option value="" disabled selected>Select CCA</option>
-                <option value="ECO Club">ECO Club</option>
-                <option value="Literary Club">Literary Club</option>
-                <option value="Math and Science Club">Math and Science Club</option>
-                <option value="Origami Club">Origami Club</option>
-                <option value="Fine Arts Club">Fine Arts Club</option>
-                <option value="GK Club">GK Club</option>
-                <option value="Singing">Singing</option>
-                <option value="Guitar">Guitar</option>
-                <option value="Keyboard">Keyboard</option>
-                <option value="Dance">Dance</option>
-                <option value="Art Expression">Art Expression</option>
-                <option value="None"> None </option>
+              <option value="" disabled selected>Select CCA</option>
+              <option value="ECO Club">ECO Club</option>
+              <option value="Literary Club">Literary Club</option>
+              <option value="Math and Science Club">
+                Math and Science Club
+              </option>
+              <option value="Origami Club">Origami Club</option>
+              <option value="Fine Arts Club">Fine Arts Club</option>
+              <option value="GK Club">GK Club</option>
+              <option value="Singing">Singing</option>
+              <option value="Guitar">Guitar</option>
+              <option value="Keyboard">Keyboard</option>
+              <option value="Dance">Dance</option>
+              <option value="Art Expression">Art Expression</option>
+              <option value="None">None</option>
             </select>
 
             <div id="activeContainer"></div>
 
             <button type="submit" id="formButton">Submit</button>
-        </form>
+          </form>
 
-        <p id="message"></p>
-
+          <p id="message"></p>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div id="footer"></div> 
+    <div id="footer"></div>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/general.js"></script>
-  <script src="assets/js/students.js"></script>
-  <script>
+    <script src="assets/js/menu_items.js"></script>
+    <script src="assets/js/check_auth.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/general.js"></script>
+    <script src="assets/js/students.js"></script>
+    <script>
+      includeHTML("navbar", "partials/navbar.html");
+      includeHTML("header", "partials/header.html");
+      includeHTML("footer", "partials/footer.html");
 
-    includeHTML("navbar", "partials/navbar.html");
-    includeHTML("header", "partials/header.html");
-    includeHTML("footer", "partials/footer.html");
+      document.addEventListener("DOMContentLoaded", () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const studentId = urlParams.get("student_id");
 
-    document.addEventListener('DOMContentLoaded', () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const studentId = urlParams.get('student_id');
+        if (studentId) {
+          populate_student_form(studentId);
+          handle_student_form_submission(studentId);
+        } else {
+          handle_student_form_submission(null);
+        }
 
-    if (studentId) {
-      populate_student_form(studentId);
-      handle_student_form_submission(studentId);
-    } else {
-      handle_student_form_submission(null);
-    }
-
-    const searchBtn = document.getElementById('searchButton');
-    if (searchBtn) {
-      searchBtn.addEventListener('click', retrieve_student);
-    }
-  });
-      
-  </script>
-
-</body>
+        const searchBtn = document.getElementById("searchButton");
+        if (searchBtn) {
+          searchBtn.addEventListener("click", retrieve_student);
+        }
+      });
+    </script>
+  </body>
 </html>

@@ -141,6 +141,7 @@ function handle_student_form_submission(studentId) {
       lang3: document.getElementById("lang3").value || null,
       enrichment: document.getElementById("enrichment").value || null,
       cca: document.getElementById("cca").value || null,
+      staff_id: loggedInUser.user_id,
     };
 
     if (studentId) {
@@ -621,7 +622,33 @@ async function submitMarks() {
 }
 
 //=============== Students Attendance Page ================
-async function loadClassSections({ teacherId, dropdown }) {
+let subjectData = sessionStorage.getItem("subject_data");
+let dropdown = document.getElementById("class_section_dropdown");
+let teacherIdInput = document.getElementById("teacher_id");
+subjectData = subjectData ? JSON.parse(subjectData) : [];
+
+document.addEventListener("DOMContentLoaded", () => {
+  let currentPage = window.location.pathname.split("/").pop();
+
+  if (currentPage === "students_attendance.html" && subjectData.length > 0) {
+    // Hide the element above the teacherIdInput (previous element sibling)
+    if (teacherIdInput) {
+      if (teacherIdInput.previousElementSibling) {
+        teacherIdInput.previousElementSibling.style.display = "none";
+      }
+      teacherIdInput.style.display = "none";
+      teacherIdInput.value = subjectData[0].teacher_id;
+      populteClassSectionDropdown(subjectData);
+    }
+  } else if (
+    currentPage === "attendance_report.html" &&
+    subjectData.length > 0
+  ) {
+    populateClass(subjectData);
+  }
+});
+
+async function loadClassSections({ teacherId }) {
   if (!teacherId) return;
 
   const response = await postCall(
@@ -636,6 +663,10 @@ async function loadClassSections({ teacherId, dropdown }) {
 
   if (!data) return;
 
+  populteClassSectionDropdown(data);
+}
+
+function populteClassSectionDropdown(data) {
   if (data.length === 0) {
     dropdown.innerHTML =
       '<option value="">No Class & Section Assigned</option>';
@@ -783,12 +814,77 @@ async function submitAttendance({
 }
 
 //============ Attendance Report Page ===============
+let classDropdown = document.getElementById("select_class");
+let sectionDropdown = document.getElementById("select_section");
+let classInput = document.getElementById("class");
+let sectionInput = document.getElementById("section");
+
+function populateClass(classData) {
+  classInput.style.display = "none";
+  sectionInput.style.display = "none";
+  if (classData.length === 0) {
+    classDropdown.innerHTML =
+      '<option value="">No Class & Section Assigned</option>';
+    sectionDropdown.innerHTML =
+      '<option value="">No Class & Section Assigned</option>';
+    return;
+  }
+  classDropdown.innerHTML = '<option value="">Select Class</option>';
+  const uniqueClasses = [...new Set(classData.map((item) => item.class))];
+  uniqueClasses.forEach((cls) => {
+    const option = document.createElement("option");
+    option.value = cls;
+    option.textContent = `Class ${cls}`;
+    classDropdown.appendChild(option);
+  });
+
+  classDropdown.addEventListener("change", () => {
+    populateSection(classData);
+  });
+
+  classDropdown.style.display = "inline-block";
+  sectionDropdown.style.display = "inline-block";
+}
+function populateSection(classData) {
+  sectionInput.style.display = "none";
+  if (classData.length === 0) {
+    sectionDropdown.innerHTML =
+      '<option value="">No Class & Section Assigned</option>';
+    return;
+  }
+  sectionDropdown.innerHTML = '<option value="">Select Section</option>';
+  let selectedClass = classDropdown.value;
+
+  if (!selectedClass) return;
+  let filteredData = classData.filter((item) => item.class == selectedClass);
+
+  let uniqueSections = [...new Set(filteredData.map((item) => item.section))];
+
+  let sectionData = uniqueSections;
+  sectionData.forEach((sec) => {
+    let option = document.createElement("option");
+    option.value = sec;
+    option.textContent = sec;
+    sectionDropdown.appendChild(option);
+  });
+}
+
 async function attendance_report(event) {
   event.preventDefault(); // prevent form from submitting normally
 
-  const classVal = document.getElementById("class").value;
-  const sectionVal = document.getElementById("section").value;
-  const dateVal = document.getElementById("date").value;
+  let classVal = document.getElementById("class").value;
+  let sectionVal = document.getElementById("section").value;
+  let dateVal = document.getElementById("date").value;
+
+  if (subjectData.length > 0) {
+    classVal = classDropdown.value;
+    sectionVal = sectionDropdown.value;
+  }
+
+  if (!classVal || !sectionVal || !dateVal) {
+    alert("Please enter class, section and date.");
+    return;
+  }
 
   const response = await postCall(
     "/student",
@@ -871,10 +967,18 @@ async function submitUpdatedAttendance() {
   const toggle = card.querySelector(".attendance-toggle");
   const status = toggle.checked ? "Present" : "Absent";
 
-  const classVal = document.getElementById("class").value;
-  const sectionVal = document.getElementById("section").value;
-  const dateVal = document.getElementById("date").value;
+  let classVal = document.getElementById("class").value;
+  let sectionVal = document.getElementById("section").value;
+  let dateVal = document.getElementById("date").value;
 
+  if (subjectData.length > 0) {
+    classVal = classDropdown.value;
+    sectionVal = sectionDropdown.value;
+  }
+  if (!classVal || !sectionVal || !dateVal) {
+    alert("Please enter class, section and date.");
+    return;
+  }
   try {
     const response = await postCall(
       "/student",
@@ -904,11 +1008,15 @@ async function submitUpdatedAttendance() {
 }
 
 async function loadTopAbsent(mode) {
-  const classVal = document.getElementById("class").value;
-  const sectionVal = document.getElementById("section").value;
+  let classVal = document.getElementById("class").value;
+  let sectionVal = document.getElementById("section").value;
 
+  if (subjectData.length > 0) {
+    classVal = classDropdown.value;
+    sectionVal = sectionDropdown.value;
+  }
   if (!classVal || !sectionVal) {
-    alert("Please enter class and section.");
+    alert("Please enter class, section");
     return;
   }
 
