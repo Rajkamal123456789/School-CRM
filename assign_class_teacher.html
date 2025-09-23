@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>School System</title>
+    <link rel="stylesheet" href="assets/styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <div class="layout">
+      <div id="navbar"></div>
+
+      <div class="main-content">
+        <div class="page-body" id="content">
+          <h2>Assign Class Teacher</h2>
+          <div class="report-container">
+            <table id="resultsTable">
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Section</th>
+                  <th>Staff</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="assets/js/menu_items.js"></script>
+    <script src="assets/js/check_auth.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/general.js"></script>
+    <script src="assets/js/assign_class_teacher.js"></script>
+    <script>
+      includeHTML("navbar", "partials/navbar.html");
+      includeHTML("header", "partials/header.html");
+      includeHTML("footer", "partials/footer.html");
+    </script>
+  </body>
+</html>

@@ -37,11 +37,14 @@ function generateMenu(permissions) {
     if (menuItem) {
       permission.items.forEach((subitem) => {
         let submenuItem = menuItem.items.find((it) => it.text === subitem.text);
+
         if (submenuItem) {
-          let link = document.createElement("a");
-          link.href = submenuItem.href;
-          link.innerText = submenuItem.text;
-          menuBar.appendChild(link);
+          if (submenuItem.href != "/teacher_subject_mapping.html") {
+            let link = document.createElement("a");
+            link.href = submenuItem.href;
+            link.innerText = submenuItem.text;
+            menuBar.appendChild(link);
+          }
           allowedUrls.push(submenuItem.href);
         }
       });

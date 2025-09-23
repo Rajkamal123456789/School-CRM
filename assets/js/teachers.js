@@ -33,7 +33,6 @@ async function retrieve_teacher() {
                     <td>${teacher.email}</td>
                     <td>${teacher.years_of_experience}</td>
                     <td>${teacher.class_levels}</td>
-                    <td>${teacher.subjects_taught}</td>
                     <td>
                         <a href="teacher_form.html?teacher_id=${
                           teacher.employee_id
@@ -71,7 +70,6 @@ async function populate_teacher_form(teacherId) {
   );
 
   const data = response.result.teachers;
-
   if (data.length > 0) {
     const teacher = data[0]; // <- Fix: access the object properly
     document.getElementById("teacher_id").value = teacher.teacher_id;
@@ -96,8 +94,6 @@ async function populate_teacher_form(teacherId) {
     document.getElementById("qualifications").value = teacher.qualifications;
     document.getElementById("role").value = teacher.role;
     document.getElementById("class_levels").value = teacher.class_levels || "";
-    document.getElementById("subjects_taught").value =
-      teacher.subjects_taught || "";
     document.getElementById("roles").value = teacher.permission || "";
     document.getElementById("active").value = teacher.active ? "1" : "0";
   } else {
@@ -139,20 +135,18 @@ function handle_teacher_form_submission(teacherId) {
         qualifications: document.getElementById("qualifications").value || null,
         role: document.getElementById("role").value,
         class_levels: document.getElementById("class_levels").value || null,
-        subjects_taught:
-          document.getElementById("subjects_taught").value || null,
         permission: document.getElementById("roles").value || null,
       };
 
       if (teacherId) {
         data.active = document.getElementById("active").value;
-        data.teacher_id = teacherId;
+        data.old_employee_id = teacherId;
         title.innerText = "Teacher Updation Form";
       }
 
       const response = await postCall("/teacher", JSON.stringify(data));
 
-      if (response) {
+      if (response && response.success) {
         message.style.color = response.error ? "red" : "green";
         message.innerText =
           response.message || response.error || "Operation complete.";
@@ -161,7 +155,7 @@ function handle_teacher_form_submission(teacherId) {
         }
       } else {
         message.style.color = "red";
-        message.innerText = "Submission failed.";
+        message.innerText = response.message || "Submission failed.";
       }
     });
 }

@@ -54,6 +54,10 @@ let menuItems = [
         href: "/teacher_subject_mapping.html",
         text: "Map Subjects to Teacher",
       },
+      {
+        href: "/assign_class_teacher.html",
+        text: "Assign Class Teacher",
+      },
     ],
   },
   {
@@ -68,6 +72,10 @@ let menuItems = [
       {
         href: "/attendance_report.html",
         text: "Attendance Report",
+      },
+      {
+        href: "/marks_submission.html",
+        text: "Marks Submission",
       },
     ],
   },

@@ -262,36 +262,39 @@ function updateLangOptions() {
 }
 
 // ==================== Marks Submission Page ====================
+function populateSubject(subjects) {
+  const dropdown = document.getElementById("subject_dropdown");
+  dropdown.innerHTML = '<option value="">Select Subject</option>';
+
+  subjects.forEach((sub) => {
+    const option = document.createElement("option");
+    option.value = `${sub.subject_id},${sub.subject_name},${sub.class},${sub.section}`;
+    option.textContent = `${sub.subject_name} - Class ${sub.class} - Section ${sub.section}`;
+    dropdown.appendChild(option);
+  });
+  if (subjects.length > 0) {
+    document.getElementById("teacher_id_hidden").value = subjects[0].teacher_id;
+  } else {
+    document.getElementById("teacher_id_hidden").value = "";
+  }
+  if (subjectData.length > 0) {
+    teacherIdInput.previousElementSibling.style.display = "none";
+    teacherIdInput.style.display = "none";
+  }
+}
 async function loadSubjects() {
-  const teacherId = document.getElementById("teacher_id").value;
-  if (!teacherId) return;
+  if (!teacherIdInput.value) return;
 
   try {
     const response = await postCall(
       "/student",
       JSON.stringify({
         action: "get_subjects_by_teacher",
-        teacher_id: teacherId,
+        teacher_id: teacherIdInput.value,
       })
     );
-
     const subjects = response.result.subject_by_teacher;
-
-    const dropdown = document.getElementById("subject_dropdown");
-    dropdown.innerHTML = '<option value="">Select Subject</option>';
-
-    subjects.forEach((sub) => {
-      const option = document.createElement("option");
-      option.value = `${sub.subject_id},${sub.subject_name},${sub.class},${sub.section}`;
-      option.textContent = `${sub.subject_name} - Class ${sub.class} - Section ${sub.section}`;
-      dropdown.appendChild(option);
-    });
-    if (subjects.length > 0) {
-      document.getElementById("teacher_id_hidden").value =
-        subjects[0].teacher_id;
-    } else {
-      document.getElementById("teacher_id_hidden").value = "";
-    }
+    populateSubject(subjects);
   } catch (err) {
     alert("Failed to load subjects.");
     console.error(err);
@@ -630,7 +633,7 @@ subjectData = subjectData ? JSON.parse(subjectData) : [];
 document.addEventListener("DOMContentLoaded", () => {
   let currentPage = window.location.pathname.split("/").pop();
 
-  if (currentPage === "students_attendance.html" && subjectData.length > 0) {
+  if (currentPage === "student_attendance.html" && subjectData.length > 0) {
     // Hide the element above the teacherIdInput (previous element sibling)
     if (teacherIdInput) {
       if (teacherIdInput.previousElementSibling) {
@@ -645,6 +648,11 @@ document.addEventListener("DOMContentLoaded", () => {
     subjectData.length > 0
   ) {
     populateClass(subjectData);
+  } else if (
+    currentPage === "marks_submission.html" &&
+    subjectData.length > 0
+  ) {
+    populateSubject(subjectData);
   }
 });
 
