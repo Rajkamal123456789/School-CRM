@@ -681,3 +681,10 @@ hr {
 #resultsTable th {
   background-color: #ddd;
 }
+
+.table-bg {
+  margin-top: 30px;
+  background: white;
+  padding: 30px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}

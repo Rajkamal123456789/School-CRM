@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>School System</title>
+    <link rel="stylesheet" href="assets/styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="header"></div>
+    <div class="layout">
+      <div id="navbar"></div>
+      <div class="main-content">
+        <div class="page-body" id="content">
+          <h2 id="title">Exam Type Management</h2>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin: 0 auto;
+              width: 95%;
+            "
+          >
+            <div id="back_div1" style="display: none">
+              <button type="button" id="back1">Back</button>
+            </div>
+            <div id="back_div2" style="display: none">
+              <button type="button" id="back2">Back</button>
+            </div>
+            <div></div>
+            <div>
+              <div>
+                <button type="button" id="add-class-btn" style="display: none">
+                  Add Class
+                </button>
+              </div>
+              <div>
+                <button type="button" id="add-exam-btn">Add Exam Type</button>
+              </div>
+            </div>
+          </div>
+          <h3
+            id="e_type"
+            style="width: 95%; margin: 20px auto 0 auto; display: none"
+          >
+            Daily Test
+          </h3>
+          <div id="modal" style="display: none; margin: 20px auto; width: 95%">
+            <form class="horizontalForm" id="markForm" style="max-width: 100%">
+              <h3
+                id="label"
+                style="display: block; min-width: 100%; margin: 0 auto"
+              ></h3>
+              <div class="form-group" id="exam_type_div">
+                <label for="exam_type">Exam Type</label>
+                <input
+                  type="text"
+                  id="exam_type"
+                  name="exam_type"
+                  required=""
+                />
+              </div>
+              <div class="form-group" style="display: none" id="class_div">
+                <label for="class">Class</label>
+                <select name="class" id="class"></select>
+              </div>
+              <div class="form-group" style="display: none" id="subject_div">
+                <label for="subject">Subject</label>
+                <select name="subject" id="subject">
+                  <option value="">All Subject</option>
+                </select>
+              </div>
+              <div class="form-group" style="display: none" id="mark_div">
+                <label for="mark">Mark</label>
+                <input type="text" id="mark" name="mark" />
+              </div>
+              <div class="form-group">
+                <button type="button" id="submit" style="margin-top: 0">
+                  Submit
+                </button>
+              </div>
+            </form>
+          </div>
+          <div
+            class="mt-5"
+            id="fetching_data"
+            style="display: none; margin: 0 auto; width: 95%"
+          >
+            <p>Fetching Data</p>
+          </div>
+          <div
+            class="result mt-5 report-container"
+            id="result_div"
+            style="display: none; padding: 0px"
+          >
+            <table
+              class="table table-bordered table-bg"
+              width="100%"
+              id="resultsTable"
+            ></table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="footer"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="assets/js/menu_items.js"></script>
+    <script src="assets/js/check_auth.js"></script>
+    <script src="assets/js/function.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/general.js"></script>
+    <script src="assets/js/exam_type_management.js"></script>
+    <script>
+      includeHTML("navbar", "partials/navbar.html");
+      includeHTML("header", "partials/header.html");
+      includeHTML("footer", "partials/footer.html");
+    </script>
+  </body>
+</html>

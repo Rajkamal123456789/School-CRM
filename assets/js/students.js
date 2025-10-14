@@ -1,12 +1,14 @@
 // ==================== Retrieve Student Page ====================
 async function retrieve_student() {
-  const student_id = document.getElementById("searchID").value;
+  const student_Admno = sanitizeInput(
+    document.getElementById("searchID").value
+  );
 
-  const response = await postCall(
+  let response = await postCall(
     "/student",
     JSON.stringify({
       action: "retrieve",
-      student_id: student_id,
+      student_admno: student_Admno,
     })
   );
 
@@ -141,7 +143,7 @@ function handle_student_form_submission(studentId) {
       lang3: document.getElementById("lang3").value || null,
       enrichment: document.getElementById("enrichment").value || null,
       cca: document.getElementById("cca").value || null,
-      staff_id: loggedInUser.user_id,
+      staff_id: loggedInUser.staff_id,
     };
 
     if (studentId) {
@@ -1298,4 +1300,29 @@ async function loadCCAClassData() {
       "resultsBody"
     ).innerHTML = `<tr><td colspan="2">Error loading report.</td></tr>`;
   }
+}
+
+function sanitizeInput(input) {
+  let regex = /[&<>"'/]/g;
+
+  let sanitizedInput = input.replace(regex, function (match) {
+    switch (match) {
+      case "&":
+        return "&amp;";
+      case "<":
+        return "&lt;";
+      case ">":
+        return "&gt;";
+      case '"':
+        return "&quot;";
+      case "'":
+        return "&#x27;";
+      case "/":
+        return "&#x2F;";
+      default:
+        return match;
+    }
+  });
+
+  return sanitizedInput.trim();
 }

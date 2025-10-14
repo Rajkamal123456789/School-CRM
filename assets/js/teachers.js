@@ -71,6 +71,7 @@ async function populate_teacher_form(teacherId) {
 
   const data = response.result.teachers;
   if (data.length > 0) {
+    await getRoles();
     const teacher = data[0]; // <- Fix: access the object properly
     document.getElementById("teacher_id").value = teacher.teacher_id;
     document.getElementById("employee_id").value = teacher.employee_id;

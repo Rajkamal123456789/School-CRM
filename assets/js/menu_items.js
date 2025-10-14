@@ -43,6 +43,10 @@ let menuItems = [
     dropdown: true,
     items: [
       {
+        href: "/exam_type_management.html",
+        text: "Manage Exam Types",
+      },
+      {
         href: "/subject_form.html",
         text: "Create Subject",
       },
@@ -99,6 +103,21 @@ let menuItems = [
       {
         href: "/cca_class.html",
         text: "CCA List for Class",
+      },
+    ],
+  },
+  {
+    text: "Bulk Uploads",
+    icon: "fas fa-file-upload",
+    dropdown: true,
+    items: [
+      {
+        href: "/bulk_upload_teacher.html",
+        text: "Bulk Upload Teachers",
+      },
+      {
+        href: "/bulk_upload_student.html",
+        text: "Bulk Upload Students",
       },
     ],
   },

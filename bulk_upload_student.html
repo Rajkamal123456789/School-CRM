@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>School System</title>
+    <link rel="stylesheet" href="assets/styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="header"></div>
+    <div class="layout">
+      <div id="navbar"></div>
+      <div class="main-content">
+        <div class="report-container">
+          <h2>Upload Student Records</h2>
+
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              margin: 0 0 8px 0;
+              font-weight: bold;
+            "
+          >
+            <span>
+              Make sure that the Student data is stored in proper format. A
+              sample excel file one can be downloaded.
+            </span>
+
+            <span
+              style="display: block; text-align: center; align-self: flex-start"
+            >
+              <button id="download_sample_Student_Data">Download sample</button>
+            </span>
+          </div>
+
+          <table style="display: table">
+            <thead>
+              <tr>
+                <th>Column</th>
+                <th>Allowed Data</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Class</td>
+                <td>1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12</td>
+              </tr>
+              <tr>
+                <td>Enrichment</td>
+                <td>
+                  <b>1-5:</b><br />
+                  Athletics, Basketball, Gymnastics, Karate, Skating
+                  <br /><b>6-12:</b><br />
+                  Athletics, Basketball, Volleyball, Tennis, Football, Throwball
+                </td>
+              </tr>
+              <tr>
+                <td>House</td>
+                <td>Red, Blue, Green, Yellow</td>
+              </tr>
+              <tr>
+                <td>CCA</td>
+                <td>
+                  ECO Club<br />Literary Club<br />Math and Science Club<br />Origami
+                  Club<br />Fine Arts Club<br />GK Club<br />Singing<br />Guitar<br />Keyboard<br />Dance<br />Art
+                  Expression<br />None
+                </td>
+              </tr>
+              <tr>
+                <td>Date of Birth</td>
+                <td>DD/MM/YYYY</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top: 20px">
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span>
+                <input type="file" id="file_input" accept=".xlsx, .xls" />
+              </span>
+              <span>
+                <button id="upload_file">Upload</button>
+              </span>
+            </div>
+          </div>
+
+          <div id="result_div" style="display: none">
+            <div class="table-wrapper">
+              <table id="result_table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="footer"></div>
+    <script src="assets/js/xlsx.min.js"></script>
+    <script src="assets/js/menu_items.js"></script>
+    <script src="assets/js/check_auth.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/general.js"></script>
+    <script
+      type="module"
+      src="assets/js/bulk_uploads/upload_student.js"
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    <script>
+      includeHTML("navbar", "partials/navbar.html");
+      includeHTML("header", "partials/header.html");
+      includeHTML("footer", "partials/footer.html");
+    </script>
+  </body>
+</html>
