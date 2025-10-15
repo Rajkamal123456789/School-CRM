@@ -1,3 +1,29 @@
+var maxMarkAllowed = null;
+var studentDetails = null;
+// ==================== Get limit Mark Each Subject ===============
+
+function markLimit() {
+  const [subjectId, subjectName, className, section] = document
+    .getElementById("subject_dropdown")
+    .value.split(",");
+
+  const examTypeDropdown = document.getElementById("exam_type").value;
+
+  let result = allData.filter(
+    (item) =>
+      item.class_name.toString() == className &&
+      item.examtype == examTypeDropdown
+  );
+  let subfilter = result.find((item) => item.subject_id == subjectId);
+
+  if (!subfilter) {
+    subfilter = result.find((item) => item.subject_id === null);
+  }
+  maxMarkAllowed = subfilter.mark;
+
+  return maxMarkAllowed;
+}
+
 // ==================== Retrieve Student Page ====================
 async function retrieve_student() {
   const student_Admno = sanitizeInput(
@@ -143,7 +169,7 @@ function handle_student_form_submission(studentId) {
       lang3: document.getElementById("lang3").value || null,
       enrichment: document.getElementById("enrichment").value || null,
       cca: document.getElementById("cca").value || null,
-      staff_id: loggedInUser.staff_id,
+      staff_id: loggedInUser.user_id,
     };
 
     if (studentId) {
@@ -303,7 +329,7 @@ async function loadSubjects() {
   }
 }
 
-async function loadExamTypes() {
+function loadExamTypes() {
   const examType = document.getElementById("exam_type");
   if (!examType) return;
 
@@ -315,49 +341,28 @@ async function loadExamTypes() {
   currentClass = className;
   currentSection = section;
 
-  examType.innerHTML = '<option value="">Select Test Type</option>';
+  if (!currentClass) return;
 
-  if (currentClass >= 1 && currentClass <= 3) {
-    const option = document.createElement("option");
-    option.value = "Unit Test";
-    option.textContent = "Unit Test";
-    examType.appendChild(option);
-  } else if (currentClass >= 4 && currentClass <= 9) {
-    const option1 = document.createElement("option");
-    option1.value = "Unit Test";
-    option1.textContent = "Unit Test";
-    examType.appendChild(option1);
-    const option2 = document.createElement("option");
-    option2.value = "Term End";
-    option2.textContent = "Term End";
-    examType.appendChild(option2);
-  } else if (currentClass === 10) {
-    const option1 = document.createElement("option");
-    option1.value = "Unit Test";
-    option1.textContent = "Unit Test";
-    examType.appendChild(option1);
-    const option2 = document.createElement("option");
-    option2.value = "Revision Test";
-    option2.textContent = "Revision Test";
-    examType.appendChild(option2);
-    const option3 = document.createElement("option");
-    option3.value = "Term End";
-    option3.textContent = "Term End";
-    examType.appendChild(option3);
-  } else if (currentClass >= 11 && currentClass <= 12) {
-    const option1 = document.createElement("option");
-    option1.value = "Daily Test";
-    option1.textContent = "Daily Test";
-    examType.appendChild(option1);
-    const option2 = document.createElement("option");
-    option2.value = "Revision Test";
-    option2.textContent = "Revision Test";
-    examType.appendChild(option2);
-    const option3 = document.createElement("option");
-    option3.value = "Term End";
-    option3.textContent = "Term End";
-    examType.appendChild(option3);
+  examType.innerHTML =
+    '<option selected disabled value="">Select Test Type</option>';
+
+  var getExamType = new Set();
+  let result = allData.filter((item) => item.class_name == currentClass);
+  let type = result.map((item) => item.examtype);
+  if (type.length === 0) {
+    alert("No exam types configured for this class. Please contact admin.");
+    return;
   }
+
+  for (let exty in type) {
+    getExamType.add(type[exty]);
+  }
+  getExamType.forEach((exType) => {
+    const option = document.createElement("option");
+    option.value = exType;
+    option.textContent = exType;
+    examType.appendChild(option);
+  });
 }
 
 async function loadTestNumbers() {
@@ -514,9 +519,11 @@ async function loadStudents(event) {
     );
 
     const students = response.result.students_for_subject;
+    studentDetails = students;
 
     const container = document.getElementById("studentCardsContainer");
     container.innerHTML = "";
+    const limitMark = markLimit();
 
     if (!students.length) {
       container.innerHTML = "<p>No students found.</p>";
@@ -524,11 +531,15 @@ async function loadStudents(event) {
       return;
     }
 
+    const notification = document.getElementById("notification");
+    notification.innerHTML = `<strong>Maximum Mark: ${limitMark}</strong>`;
+    notification.style.display = "flex";
+
     students.forEach((student) => {
       const card = document.createElement("div");
       card.className = "student-card";
       card.dataset.studentId = student.student_id;
-
+      studentName = student.student_name;
       card.innerHTML = `
                 <strong>${student.student_name}</strong>
                 <input type="number" class="mark-input" placeholder="Marks" required />
@@ -559,6 +570,12 @@ async function submitMarks() {
 
   for (const card of studentCards) {
     const studentId = card.dataset.studentId;
+
+    let student = studentDetails.find(
+      (item) => item.student_id.toString() === studentId
+    );
+    let studentName = student["student_name"];
+
     const markInput = card.querySelector(".mark-input");
     const mark = markInput.value;
 
@@ -569,14 +586,24 @@ async function submitMarks() {
       return;
     }
 
+    if (mark > maxMarkAllowed) {
+      alert(
+        `'${studentName}' mark is higher than maximum mark ${maxMarkAllowed}`
+      );
+      return;
+    }
+
     const numericMark = parseFloat(mark);
     const min = parseFloat(markInput.getAttribute("min")) || 0;
     const max = parseFloat(markInput.getAttribute("max")) || 100;
 
     if (numericMark < min || numericMark > max) {
-      message.style.color = "red";
-      message.innerText = `Marks for student ID ${studentId} must be between ${min} and ${max}.`;
+      // message.style.color = "red";
+      message.innerText = alert(
+        `Marks for student ID ${studentId} must be between ${min} and ${max}.`
+      );
       markInput.focus();
+      markInput.value = "";
       return;
     }
 
@@ -1326,3 +1353,32 @@ function sanitizeInput(input) {
 
   return sanitizedInput.trim();
 }
+
+async function getmaxMark() {
+  try {
+    const response = await postCall(
+      "/teacher",
+      JSON.stringify({
+        action: "get-class",
+      })
+    );
+    let examMark = response.result.all_class_data;
+    if (examMark) {
+      allData = examMark;
+    } else {
+      console.error("Error fetching Mark");
+      alert("An error occurred while fetching data");
+      return;
+    }
+  } catch (error) {
+    console.error("Error fetching Mark:", error);
+    alert("An error occurred while fetching data: " + error.message);
+  }
+}
+
+async function init() {
+  await getmaxMark();
+  loadStudentsAttendance();
+}
+
+init();

@@ -167,29 +167,7 @@
       includeHTML("header", "partials/header.html");
       includeHTML("footer", "partials/footer.html");
 
-      document.addEventListener("DOMContentLoaded", () => {
-        const teacherInput = document.getElementById("teacher_id");
-        const subjectDropdown = document.getElementById("subject_dropdown");
-        const examTypeDropdown = document.getElementById("exam_type");
-
-        if (teacherInput) {
-          teacherInput.addEventListener("change", loadSubjects);
-        }
-
-        if (subjectDropdown) {
-          subjectDropdown.addEventListener("change", () => {
-            loadExamTypes(); // will reset exam type dropdown
-            loadTestNumbers(); // adjust test number range
-          });
-        }
-
-        if (examTypeDropdown) {
-          examTypeDropdown.addEventListener("change", () => {
-            loadTestNumbers(); // refresh limits if test type changes
-            loadMarks(); // update max mark logic
-          });
-        }
-      });
+      document.addEventListener("DOMContentLoaded", () => {});
     </script>
   </body>
 </html>
