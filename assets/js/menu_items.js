@@ -74,8 +74,8 @@ let menuItems = [
         text: "Submit Student Attendance",
       },
       {
-        href: "/attendance_report.html",
-        text: "Attendance Report",
+        href: "/attendance_report_by_date.html",
+        text: "Attendance Report By Date",
       },
       {
         href: "/marks_submission.html",
@@ -103,6 +103,14 @@ let menuItems = [
       {
         href: "/cca_class.html",
         text: "CCA List for Class",
+      },
+      {
+        href: "/student_mark_report.html",
+        text: "Marks Report",
+      },
+      {
+        href: "/attendance_report_cumulative.html",
+        text: "Cumulative Attendance Report",
       },
     ],
   },

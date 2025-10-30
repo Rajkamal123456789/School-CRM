@@ -482,19 +482,8 @@ async function loadStudents(event) {
   const teacherId = document.getElementById("teacher_id_hidden").value;
   const subjectInfo = document.getElementById("subject_dropdown").value;
   const examType = document.getElementById("exam_type").value;
-  const testNumberInput = document.getElementById("test_number");
-  const testNumber = testNumberInput.value;
 
-  const testMin = parseInt(testNumberInput.getAttribute("min")) || 1;
-  const testMax = parseInt(testNumberInput.getAttribute("max")) || null;
-
-  if (testNumber < testMin || (testMax && testNumber > testMax)) {
-    message.style.color = "red";
-    message.innerText = `Test number must be between ${testMin} and ${testMax}.`;
-    return;
-  }
-
-  if (!teacherId || !subjectInfo || !examType || !testNumber) {
+  if (!teacherId || !subjectInfo || !examType) {
     alert("Please fill in all fields.");
     return;
   }
@@ -506,7 +495,6 @@ async function loadStudents(event) {
   currentClass = className;
   currentSection = section;
   currentExamType = examType;
-  currentTestNumber = testNumber;
 
   try {
     const response = await postCall(
@@ -515,8 +503,15 @@ async function loadStudents(event) {
         action: "get_students_for_subject",
         class: className,
         section: section,
+        for_exam: true,
+        test_type: currentExamType,
       })
     );
+
+    if (!response.success) {
+      alert(response.message || "Unknown error");
+      return;
+    }
 
     const students = response.result.students_for_subject;
     studentDetails = students;
@@ -614,7 +609,6 @@ async function submitMarks() {
       section: currentSection,
       student_id: studentId,
       test_type: currentExamType,
-      test_number: currentTestNumber,
       mark: numericMark,
     });
   }
@@ -741,6 +735,7 @@ async function loadStudentsAttendance({
       action: "get_students_for_subject",
       class: cls,
       section: section,
+      for_exam: false,
     })
   );
 
@@ -1376,9 +1371,128 @@ async function getmaxMark() {
   }
 }
 
+async function loadStudentsMarksReport(event) {
+  event.preventDefault();
+  const message = document.getElementById("message");
+  message.innerText = "";
+
+  const teacherId = document.getElementById("teacher_id_hidden").value;
+  const subjectInfo = document.getElementById("subject_dropdown").value;
+  const examType = document.getElementById("exam_type").value;
+
+  if (!teacherId || !subjectInfo || !examType) {
+    alert("Please fill in all fields.");
+    return;
+  }
+
+  const [subjectId, subjectName, className, section] = subjectInfo.split(",");
+
+  try {
+    const response = await postCall(
+      "/student",
+      JSON.stringify({
+        action: "marks_report",
+        subject_id: subjectId,
+        class: className,
+        section: section,
+        test_type: examType,
+      })
+    );
+
+    const data = response.result.report || [];
+
+    const table = document.getElementById("resultsTable");
+    const tbody = document.getElementById("resultsBody");
+
+    if (data.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">No marks records found.</td></tr>`;
+    } else {
+      let rows = "";
+      data.forEach((student) => {
+        rows += `
+          <tr>
+            <td>${student.student_id}</td>
+            <td>${student.name}</td>
+            <td>${student.mark}</td>
+          </tr>`;
+      });
+      tbody.innerHTML = rows;
+    }
+
+    table.style.display = "table";
+  } catch (err) {
+    console.error("Error loading marks report:", err);
+    document.getElementById("message").innerText =
+      "Failed to load marks report.";
+  }
+}
+
+async function cumulative_attendance_report(event) {
+  event.preventDefault();
+
+  let classVal = document.getElementById("class").value;
+  let sectionVal = document.getElementById("section").value;
+  let fromDate = document.getElementById("from_date").value;
+  let toDate = document.getElementById("to_date").value;
+
+  if (!classVal || !sectionVal || !fromDate || !toDate) {
+    alert("Please fill in class, section, from date, and to date.");
+    return;
+  }
+
+  try {
+    const response = await postCall(
+      "/student",
+      JSON.stringify({
+        action: "cumulative_attendance_report",
+        class: classVal,
+        section: sectionVal,
+        from_date: fromDate,
+        to_date: toDate,
+      })
+    );
+
+    const data = response.result.report;
+    const tbody = document.getElementById("resultsBody");
+    tbody.innerHTML = "";
+
+    if (!data || data.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">No attendance records found.</td></tr>`;
+      document.getElementById("resultsTable").style.display = "table";
+      return;
+    }
+
+    let rows = "";
+    data.forEach((student) => {
+      const present = parseInt(student.present_count) || 0;
+      const absent = parseInt(student.absent_count) || 0;
+      const totalDays = present + absent;
+      const attendancePercent = totalDays > 0 ? (present / totalDays) * 100 : 0;
+
+      const style = attendancePercent < 75 ? "low-attendance" : "";
+
+      rows += `
+      <tr>
+        <td>${student.student_id}</td>
+        <td>${student.name}</td>
+        <td class="${style}">${student.present_count}</td>
+        <td class="${style}">${student.absent_count}</td>
+      </tr>
+    `;
+    });
+
+    tbody.innerHTML = rows;
+    document.getElementById("resultsTable").style.display = "table";
+  } catch (err) {
+    console.error("Error loading attendance report:", err);
+    document.getElementById("message").innerText =
+      "Failed to load attendance report.";
+  }
+}
+
 async function init() {
   await getmaxMark();
-  loadStudentsAttendance();
+  // loadStudentsAttendance();
 }
 
 init();

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>School System</title>
+    <link rel="stylesheet" href="assets/styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <div class="layout">
+      <div id="navbar"></div>
+
+      <div class="main-content">
+        <div class="page-body" id="content">
+          <h2>Cumulative Attendance Report</h2>
+
+          <form class="horizontalForm" id="attendanceReportForm">
+            <div class="form-group">
+              <label for="class">Class:</label>
+              <input type="number" id="class" name="class" required />
+              <select
+                id="select_class"
+                name="select_class"
+                required
+                style="display: none"
+              ></select>
+            </div>
+
+            <div class="form-group">
+              <label for="section">Section:</label>
+              <input type="text" id="section" name="section" required />
+              <select
+                type="text"
+                id="select_section"
+                name="select_section"
+                required
+                style="display: none"
+              ></select>
+            </div>
+
+            <div class="form-group">
+              <label for="date">From Date</label>
+              <input type="date" id="from_date" name="date" required />
+            </div>
+
+            <div class="form-group">
+              <label for="date">To Date</label>
+              <input type="date" id="to_date" name="date" required />
+            </div>
+
+            <div class="form-group">
+              <button
+                type="button"
+                id="load"
+                onclick="cumulative_attendance_report(event)"
+              >
+                Load Report
+              </button>
+            </div>
+          </form>
+
+          <hr />
+
+          <h2 id="reportTitle"></h2>
+          <div class="report-container">
+            <table id="resultsTable" style="display: none">
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Student Name</th>
+                  <th>Present Days</th>
+                  <th>Absent Days</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+
+            <div id="message"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="assets/js/menu_items.js"></script>
+    <script src="assets/js/check_auth.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/general.js"></script>
+    <script src="assets/js/students.js"></script>
+    <script>
+      includeHTML("navbar", "partials/navbar.html");
+      includeHTML("header", "partials/header.html");
+      includeHTML("footer", "partials/footer.html");
+
+      const fromDateInput = document.getElementById("from_date");
+      const toDateInput = document.getElementById("to_date");
+
+      const today = new Date().toISOString().split("T")[0];
+
+      fromDateInput.value = today;
+      toDateInput.value = today;
+
+      [fromDateInput, toDateInput].forEach((input) => {
+        input.addEventListener("change", () => {
+          if (!input.value) input.value = today;
+        });
+      });
+    </script>
+  </body>
+</html>
