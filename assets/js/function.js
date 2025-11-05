@@ -95,3 +95,25 @@ function createButton(
     );
   }
 }
+
+function getClass() {
+  const select = document.getElementById("class");
+  for (let i = 1; i <= 12; i++) {
+    const option = document.createElement("option");
+    option.value = i;
+    option.textContent = i;
+    select.appendChild(option);
+  }
+}
+
+function getSection() {
+  const select = document.getElementById("section");
+  const sections = ["A", "B", "C"];
+
+  sections.forEach((section) => {
+    const option = document.createElement("option");
+    option.value = section;
+    option.textContent = section;
+    select.appendChild(option);
+  });
+}

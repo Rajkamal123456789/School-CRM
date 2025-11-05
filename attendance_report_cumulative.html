@@ -22,25 +22,12 @@
           <form class="horizontalForm" id="attendanceReportForm">
             <div class="form-group">
               <label for="class">Class:</label>
-              <input type="number" id="class" name="class" required />
-              <select
-                id="select_class"
-                name="select_class"
-                required
-                style="display: none"
-              ></select>
+              <select id="class" name="class" required></select>
             </div>
 
             <div class="form-group">
               <label for="section">Section:</label>
-              <input type="text" id="section" name="section" required />
-              <select
-                type="text"
-                id="select_section"
-                name="select_section"
-                required
-                style="display: none"
-              ></select>
+              <select type="text" id="section" name="section" required></select>
             </div>
 
             <div class="form-group">
@@ -93,6 +80,7 @@
     <script src="assets/js/config.js"></script>
     <script src="assets/js/general.js"></script>
     <script src="assets/js/students.js"></script>
+    <script src="assets/js/function.js"></script>
     <script>
       includeHTML("navbar", "partials/navbar.html");
       includeHTML("header", "partials/header.html");
@@ -110,6 +98,11 @@
         input.addEventListener("change", () => {
           if (!input.value) input.value = today;
         });
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        getClass();
+        getSection();
       });
     </script>
   </body>
