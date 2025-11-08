@@ -60,7 +60,7 @@ async function loadStudentsMarksReportbyClassSecExamTyp(event) {
 
       subjects.forEach((sub) => {
         let record = student.Marks.find((m) => m.subject === sub);
-        row += `<td>${record ? record.mark : "-"}</td>`;
+        row += `<td>${record && record.mark !== null ? record.mark : "-"}</td>`;
       });
 
       row += `</tr>`;
