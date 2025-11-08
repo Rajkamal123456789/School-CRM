@@ -688,3 +688,28 @@ hr {
   padding: 30px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
+
+#download_container {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 15px;
+}
+
+#download_button {
+  font-size: 16px;
+  padding: 8px 16px;
+  width: 15pc;
+  border: 2px solid #000;
+  background-color: #000000;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.5;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+#download_button:hover {
+  background-color: #2f2c2c;
+}

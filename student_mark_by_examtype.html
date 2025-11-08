@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>School System</title>
+    <link rel="stylesheet" href="assets/styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <div class="layout">
+      <div id="navbar"></div>
+
+      <div class="main-content">
+        <div class="page-body" id="content">
+          <h2>Students Marks Report by Exam Type</h2>
+
+          <form class="horizontalForm" id="markForm">
+            <div class="form-group">
+              <label for="class">Class:</label>
+              <select id="class" name="class" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="section">Section:</label>
+              <select id="section" name="section" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="exam_type">Exam Type:</label>
+              <select id="exam_type" name="exam_type" required></select>
+            </div>
+
+            <div class="form-group">
+              <button
+                id="load"
+                type="button"
+                onclick="loadStudentsMarksReportbyClassSecExamTyp(event)"
+              >
+                Load Marks
+              </button>
+            </div>
+          </form>
+
+          <hr />
+
+          <div id="notification" style="display: flex; justify-content: center">
+            <b></b>
+          </div>
+          <div id="message"></div>
+          <div class="report-container">
+            <table id="resultsTable" class="report-table"></table>
+            <div id="download_container">
+              <input
+                type="button"
+                value="Download Mark Report"
+                id="download_button"
+                style="display: none"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="assets/js/menu_items.js"></script>
+    <script src="assets/js/check_auth.js"></script>
+    <script src="assets/js/general.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/function.js"></script>
+    <script src="/assets/js/xlsx.min.js"></script>
+    <script src="assets/js/xl_export_function.js"></script>
+    <script src="assets/js/student_mark_byexamtype.js"></script>
+
+    <script>
+      includeHTML("navbar", "partials/navbar.html");
+      includeHTML("header", "partials/header.html");
+      includeHTML("footer", "partials/footer.html");
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        await getClass();
+        await getSection();
+        await getExamType();
+        useExamType();
+
+        let downloadButton = document.getElementById("download_button");
+
+        document
+          .getElementById("class")
+          .addEventListener("change", useExamType);
+
+        document.getElementById("section").addEventListener("change", () => {
+          document.getElementById("resultsTable").innerHTML = "";
+          downloadButton.style.display = "none";
+        });
+        document.getElementById("exam_type").addEventListener("change", () => {
+          document.getElementById("resultsTable").innerHTML = "";
+          downloadButton.style.display = "none";
+        });
+
+        downloadButton.addEventListener("click", () => {
+          let classs = document.getElementById("class").value;
+          let section = document.getElementById("section").value;
+          let examType = document.getElementById("exam_type").value;
+          exportFullTableToExcel(
+            table,
+            `${classs} ${section} ${examType} - Report.xlsx`
+          );
+        });
+      });
+    </script>
+  </body>
+</html>

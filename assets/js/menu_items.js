@@ -112,6 +112,14 @@ let menuItems = [
         href: "/attendance_report_cumulative.html",
         text: "Cumulative Attendance Report",
       },
+      {
+        href: "/student_mark_by_examtype.html",
+        text: "Marks by Exam type",
+      },
+      {
+        href: "/student_mark_subject.html",
+        text: "Marks by Subject",
+      },
     ],
   },
   {

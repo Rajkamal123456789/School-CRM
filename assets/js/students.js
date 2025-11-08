@@ -1490,6 +1490,93 @@ async function cumulative_attendance_report(event) {
   }
 }
 
+async function loadStudentsMarksReportbyClassSecExamTyp(event) {
+  event.preventDefault();
+
+  let classs = document.getElementById("select_class").value;
+  let section = document.getElementById("select_section").value;
+  let examType = document.getElementById("exam_type").value;
+
+  const message = document.getElementById("message");
+  const table = document.getElementById("resultsTable");
+  message.innerText = "";
+  table.innerHTML = "";
+
+  try {
+    const response = await postCall(
+      "/student",
+      JSON.stringify({
+        action: "get_mark_byexam_type",
+        class: classs,
+        section: section,
+        testType: examType,
+      })
+    );
+
+    const data = response.result.report;
+
+    if (!data || data.length === 0) {
+      message.innerText = "No records found.";
+      return;
+    }
+
+    let firstStudentMarks = JSON.parse(data[0].Marks);
+    let subjects = firstStudentMarks.map((m) => m.subject);
+
+    data.forEach((student) => {
+      student.Marks = JSON.parse(student.Marks);
+    });
+
+    let headerRow = `<tr>
+      <th>Student ID</th>
+      <th>Name</th>`;
+
+    subjects.forEach((sub) => {
+      headerRow += `<th>${sub}</th>`;
+    });
+
+    headerRow += `</tr>`;
+    table.innerHTML = headerRow;
+
+    data.forEach((student) => {
+      let row = `<tr>
+        <td>${student.student_id}</td>
+        <td>${student.name}</td>`;
+
+      subjects.forEach((sub) => {
+        let record = student.Marks.find((m) => m.subject === sub);
+        row += `<td>${record ? record.mark : "-"}</td>`;
+      });
+
+      row += `</tr>`;
+      table.innerHTML += row;
+    });
+  } catch (err) {
+    console.error("Error loading marks report:", err);
+    message.innerText = "Failed to load marks report.";
+  }
+}
+
+async function getExamType() {
+  const response = await postCall(
+    "/student",
+    JSON.stringify({
+      action: "get_exam_type",
+    })
+  );
+
+  const select = document.getElementById("exam_type");
+
+  const examTypes = response.result.exam_type;
+
+  examTypes.forEach((item) => {
+    const option = document.createElement("option");
+    option.value = item.exam_type;
+    option.textContent = item.exam_type;
+    select.appendChild(option);
+  });
+}
+
 async function init() {
   await getmaxMark();
   // loadStudentsAttendance();
