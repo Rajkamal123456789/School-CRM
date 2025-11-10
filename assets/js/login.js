@@ -69,7 +69,7 @@ async function login() {
     };
     let response = await postCall("/student", JSON.stringify(payload));
 
-    if (response.success && response.result.user_info) {
+    if (response.success) {
       user_data = response.result.user_info;
       subjectData = response.result.subject_details || [];
       if (user_data["reset_password"] == "1") {
@@ -78,10 +78,10 @@ async function login() {
       } else if (user_data["reset_password"] == "0") {
         handleLoginSuccess();
       } else {
-        alert("Incorrect User ID or Password");
+        alert(response.message);
       }
     } else {
-      alert("No user found!");
+      alert(response.message);
     }
   } catch (err) {
     console.error(err);

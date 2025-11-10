@@ -494,7 +494,7 @@ async function loadStudents(event) {
   currentSubjectId = subjectId;
   currentClass = className;
   currentSection = section;
-  currentExamType = examType;
+  let currentExamType = examType;
 
   try {
     const response = await postCall(
@@ -505,6 +505,7 @@ async function loadStudents(event) {
         section: section,
         for_exam: true,
         test_type: currentExamType,
+        subject_id: currentSubjectId,
       })
     );
 
@@ -536,9 +537,21 @@ async function loadStudents(event) {
       card.dataset.studentId = student.student_id;
       studentName = student.student_name;
       card.innerHTML = `
-                <strong>${student.student_name}</strong>
-                <input type="number" class="mark-input" placeholder="Marks" required />
-            `;
+        <strong>${student.student_name}</strong>
+        <input type="text" class="mark-input" name="internal_mark" id="${student.student_id}" autocomplete="off"/>
+        <span class="text-input">Absent</span>
+      `;
+
+      const inputField = card.querySelector(".mark-input");
+      const abButton = card.querySelector(".text-input");
+
+      abButton.addEventListener("click", function () {
+        inputField.value = "AB";
+      });
+
+      inputField.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, "");
+      });
 
       container.appendChild(card);
     });
