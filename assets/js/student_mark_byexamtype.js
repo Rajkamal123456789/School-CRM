@@ -47,7 +47,7 @@ async function loadStudentsMarksReportbyClassSecExamTyp(event) {
       <th>Name</th>`;
 
     subjects.forEach((sub) => {
-      headerRow += `<th>${sub}</th>`;
+      headerRow += `<th>${sub.slice(0, 4).toUpperCase()}</th>`;
     });
 
     headerRow += `</tr>`;

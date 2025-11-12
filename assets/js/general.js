@@ -1,3 +1,32 @@
+document.addEventListener("readystatechange", async () => {
+  if (document.readyState === "complete") {
+    let sideNav = document.getElementById("menu-bar");
+    let hidebutton = document.getElementById("navbar_hide");
+    if (!sideNav || !hidebutton) {
+      let observer = new MutationObserver(() => {
+        let updatedSideNav = document.getElementById("menu-bar");
+        let updatedHideButton = document.getElementById("navbar_hide");
+
+        if (updatedSideNav && updatedHideButton) {
+          observer.disconnect();
+          updatedHideButton.addEventListener("click", () => {
+            updatedSideNav.style.display =
+              updatedSideNav.style.display === "none" ? "flex" : "none";
+          });
+        }
+      });
+
+      observer.observe(document.body, { childList: true, subtree: true });
+      return;
+    }
+
+    hidebutton.addEventListener("click", () => {
+      sideNav.style.display =
+        sideNav.style.display === "none" ? "flex" : "none";
+    });
+  }
+});
+
 // ========== Include reusable HTML (e.g., navbar, header, footer) ==========
 async function includeHTML(id, file) {
   try {
