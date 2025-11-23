@@ -9,10 +9,17 @@ const message = document.getElementById("message");
 
 const employeeGroup = document.getElementById('employeeIdCheck');
 
-function checkRole() {
-  if (loggedInUser.role !== 'Super Admin') {
-    employeeGroup.style.display = 'none'; 
-  };
+
+function getIdbasedonRole(){
+  let employee_id;
+  if (loggedInUser.role === "Admin") {
+    employee_id = employeeId.value;
+    return employee_id;
+  } else {
+    // employee_id = loggedInUser.user_id;
+    employee_id = "111"
+    return employee_id;
+  }
 }
 
 let subjects = [];
@@ -38,14 +45,20 @@ function reset() {
 }
 
 async function loadSubjects() {
-  if (!employeeId.value) return;
-  showOverlay();
+
+  let employee_id = getIdbasedonRole();
+
+  console.log("empid",employee_id)
+
+  // if (!employeeId.value) return;
+  //   showOverlay();
+
   try {
     const response = await postCall(
       "/student",
       JSON.stringify({
         action: "get_subjects_by_teacher_with_exam_details",
-        employee_id: employeeId.value,
+        employee_id: employee_id,
       })
     );
     subjects = response.result.subject_by_teacher;
@@ -186,15 +199,8 @@ async function submitMarks() {
     .getElementById("subject_dropdown")
     .value.split(",");
 
-  let employee_id;
+  let employee_id = getIdbasedonRole();
   let exam_type = examTypeDropdown.value;
-
-  // Based on loggedInUser role if loggedInUser is Super Admin choose employeeID from employeeId input field or choose login page who one login
-  if (loggedInUser.role === "Super Admin") {
-    employee_id = employeeId.value;
-  } else {
-    employee_id = loggedInUser.user_id;
-  }
 
   let payload = {
     subject_id: subjectId,
@@ -294,8 +300,16 @@ function getMaxMark() {
 
 async function initializePage() {
   await Promise.all([]);
-  employeeId.addEventListener("change", loadSubjects);
-  hideOverlay();
+
+  if(loggedInUser.role === 'Admin'){
+    employeeId.addEventListener("change", loadSubjects);
+    hideOverlay();
+  }
+  else{
+    employeeGroup.style.display = 'none';
+    loadSubjects();
+  }
+  
 }
 
 document.addEventListener("readystatechange", async () => {
