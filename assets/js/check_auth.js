@@ -1,8 +1,11 @@
 const loggedInUser = JSON.parse(sessionStorage.getItem("user_data"));
 
-if (!loggedInUser) {
-  window.location.href = "login.html";
-}
+console.log("loggedInuser:",loggedInUser);
+
+
+// if (!loggedInUser) {
+//   window.location.href = "login.html";
+// }
 
 if (loggedInUser.permissions == null || loggedInUser.permissions == undefined) {
   loggedInUser.permissions = [];

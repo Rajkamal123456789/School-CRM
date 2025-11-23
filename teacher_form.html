@@ -19,7 +19,7 @@
         <div class="page-body" id="content">
           <h2 id="title">Teacher Creation Form</h2>
           <form id="teacher_form">
-            <input type="hidden" id="teacher_id" />
+            <input type="hidden" id="employee_id_hidden" />
 
             <label><span id="ast"> * </span> Employee ID:</label>
             <input type="text" id="employee_id" required />
@@ -77,14 +77,14 @@
             <input type="text" id="esi" />
 
             <label>Years of Experience:</label>
-            <input type="number" id="years_of_experience" />
+            <input type="number" id="years_of_experience" min="0" />
 
             <label>Qualifications:</label>
             <input type="text" id="qualifications" />
 
-            <label><span id="ast">*</span> Role:</label>
-            <select id="role">
-              <option value="" disabled selected>Select Role</option>
+            <label><span id="ast">*</span>Designation:</label>
+            <select id="designation">
+              <option value="" disabled selected>Select Designation</option>
               <option value="PGT">PGT</option>
               <option value="TGT">TGT</option>
               <option value="Primary">Primary</option>
@@ -101,14 +101,14 @@
               <option value="VI - XII">VI - XII</option>
             </select>
 
-            <label for="roles" class="required"
+            <label for="role" class="required"
               ><span id="ast">*</span> Role & Permission</label
             >
-            <select class="form-select" id="roles" required></select>
+            <select class="form-select" id="role" required></select>
 
             <div id="activeContainer"></div>
 
-            <button type="submit" id="formButton">Submit</button>
+            <button id="formButton">Submit</button>
           </form>
 
           <p id="message"></p>
@@ -121,40 +121,13 @@
     <script src="assets/js/menu_items.js"></script>
     <script src="assets/js/check_auth.js"></script>
     <script src="assets/js/config.js"></script>
-    <script src="assets/js/teachers.js"></script>
     <script src="assets/js/general.js"></script>
+    <script src="assets/js/teacher/teacher_form.js"></script>
+    <script src="assets/js/cache/get_roles.js"></script>
     <script>
       includeHTML("navbar", "partials/navbar.html");
       includeHTML("header", "partials/header.html");
       includeHTML("footer", "partials/footer.html");
-
-      document.addEventListener("DOMContentLoaded", async () => {
-        await getRoles();
-      });
-
-      const teacherId = new URLSearchParams(window.location.search).get(
-        "teacher_id"
-      );
-      const formButton = document.getElementById("formButton");
-      const activeContainer = document.getElementById("activeContainer");
-
-      if (teacherId) {
-        document.getElementById("title").innerText = "Teacher Updation Form";
-        formButton.textContent = "Update teacher";
-        document.getElementById("teacher_id").value = teacherId;
-
-        activeContainer.innerHTML = `
-              <label>Active:</label>
-              <select id="active">
-                  <option value="1">Yes</option>
-                  <option value="0">No</option>
-              </select>
-          `;
-
-        populate_teacher_form(teacherId);
-      }
-
-      handle_teacher_form_submission(teacherId);
     </script>
   </body>
 </html>

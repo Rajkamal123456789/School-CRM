@@ -22,7 +22,7 @@
             <input type="hidden" id="student_id" />
 
             <label><span id="ast">*</span> Admission Number:</label>
-            <input type="number" id="adm" required />
+            <input type="number" id="adm_no" required />
 
             <label><span id="ast">*</span> Name:</label>
             <input type="text" id="name" required />
@@ -79,17 +79,21 @@
             <input type="number" id="aadhar" required />
 
             <label><span id="ast">*</span> Class:</label>
-            <input
+            <select id="class">
+              <option value="" disabled selected>Select Class</option>
+            </select>
+            <!-- <input
               type="number"
               id="class"
               min="1"
               max="12"
               required
               onchange="updateEnrichmentOptions(); updateLangOptions()"
-            />
-
+            /> -->
             <label><span id="ast">*</span> Section:</label>
-            <input type="text" id="section" maxlength="1" required />
+            <select id="section">
+              <option value="" disabled selected>Select Section</option>
+            </select>
 
             <label> House:</label>
             <select id="house">
@@ -140,7 +144,7 @@
 
             <div id="activeContainer"></div>
 
-            <button type="submit" id="formButton">Submit</button>
+            <button id="formButton">Submit</button>
           </form>
 
           <p id="message"></p>
@@ -154,28 +158,37 @@
     <script src="assets/js/check_auth.js"></script>
     <script src="assets/js/config.js"></script>
     <script src="assets/js/general.js"></script>
-    <script src="assets/js/students.js"></script>
+    <script src="assets/js/cache/get_class.js"></script>
+    <script src="assets/js/function.js"></script>
+    <script src="assets/js/student/student_form.js"></script>
     <script>
       includeHTML("navbar", "partials/navbar.html");
       includeHTML("header", "partials/header.html");
       includeHTML("footer", "partials/footer.html");
 
-      document.addEventListener("DOMContentLoaded", () => {
-        const urlParams = new URLSearchParams(window.location.search);
-        const studentId = urlParams.get("student_id");
+      // document.addEventListener("DOMContentLoaded", () => {
+      //   const urlParams = new URLSearchParams(window.location.search);
+      //   const studentId = urlParams.get("student_id");
 
-        if (studentId) {
-          populate_student_form(studentId);
-          handle_student_form_submission(studentId);
-        } else {
-          handle_student_form_submission(null);
-        }
+      //   if (studentId) {
+      //     populate_student_form(studentId);
+      //     handle_student_form_submission(studentId);
+      //   } else {
+      //     handle_student_form_submission(null);
+      //   }
 
-        const searchBtn = document.getElementById("searchButton");
-        if (searchBtn) {
-          searchBtn.addEventListener("click", retrieve_student);
-        }
-      });
+      //   const searchBtn = document.getElementById("searchButton");
+      //   if (searchBtn) {
+      //     searchBtn.addEventListener("click", retrieve_student);
+      //   }
+      // });
+
+      // let classss = document.getElementById("class");
+      // classss.addEventListener("change", () => {
+      //   const selectedClass = classss.value;
+      //   updateEnrichmentOptions(selectedClass);
+      //   updateLangOptions(selectedClass);
+      // });
     </script>
   </body>
 </html>

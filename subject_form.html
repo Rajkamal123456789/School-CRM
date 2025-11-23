@@ -30,11 +30,11 @@
             <label for="classnum">
               <span id="ast"> * </span> Enter The Class:
             </label>
-            <input type="number" id="classnum" min="1" max="12" required />
+            <select id="classnum" required></select>
 
             <div id="activeContainer"></div>
 
-            <button type="submit" id="formButton">Submit</button>
+            <button id="formButton">Submit</button>
           </form>
 
           <p id="message"></p>
@@ -48,34 +48,36 @@
     <script src="assets/js/check_auth.js"></script>
     <script src="assets/js/config.js"></script>
     <script src="assets/js/general.js"></script>
-    <script src="assets/js/subjects.js"></script>
+    <script src="assets/js/function.js"></script>
+    <script src="assets/js/cache/get_class.js"></script>
+    <script src="assets/js/subject/subject_form.js"></script>
     <script>
       includeHTML("navbar", "partials/navbar.html");
       includeHTML("header", "partials/header.html");
       includeHTML("footer", "partials/footer.html");
 
-      let subject = new URLSearchParams(window.location.search).get("subject");
-      subject = subject ? JSON.parse(decodeURIComponent(subject)) : null;
-      const formButton = document.getElementById("formButton");
-      const activeContainer = document.getElementById("activeContainer");
+      // let subject = new URLSearchParams(window.location.search).get("subject");
+      // subject = subject ? JSON.parse(decodeURIComponent(subject)) : null;
+      // const formButton = document.getElementById("formButton");
+      // const activeContainer = document.getElementById("activeContainer");
 
-      if (subject) {
-        document.getElementById("title").innerText = "Subject Updation Form";
-        formButton.textContent = "Update subject";
-        document.getElementById("subject_id").value = subject.subject_id;
+      // if (subject) {
+      //   document.getElementById("title").innerText = "Subject Updation Form";
+      //   formButton.textContent = "Update subject";
+      //   document.getElementById("subject_id").value = subject.subject_id;
 
-        activeContainer.innerHTML = `
-            <label>Active:</label>
-            <select id="active">
-                <option value="1">Yes</option>
-                <option value="0">No</option>
-            </select>
-        `;
+      //   activeContainer.innerHTML = `
+      //       <label>Active:</label>
+      //       <select id="active">
+      //           <option value="1">Yes</option>
+      //           <option value="0">No</option>
+      //       </select>
+      //   `;
 
-        populate_subject_form(subject);
-      }
+      //   populate_subject_form(subject);
+      // }
 
-      handle_subject_form_submission(subject ? subject.subject_id : null);
+      // handle_subject_form_submission(subject ? subject.subject_id : null);
     </script>
   </body>
 </html>

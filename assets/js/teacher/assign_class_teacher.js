@@ -2,14 +2,18 @@ const resultsBody = document.getElementById("resultsBody");
 const table = document.getElementById("resultsTable");
 
 let ctData = [];
+
 async function retrieve_ct() {
+  showOverlay();
   let response = await postCall(
     "/teacher",
     JSON.stringify({
       action: "get_ct_assignment",
     })
   );
+
   ctData = response.result;
+  hideOverlay();
   populateTable(ctData);
 }
 
@@ -17,7 +21,7 @@ function populateTable(data) {
   resultsBody.innerHTML = "";
 
   data.class_teachers.forEach((item) => {
-    let select = `<select id="teacher_select_${item.class}_${item.section}">`;
+    let select = `<select id="teacher_select_${item.class_name}_${item.section}">`;
     if (item.employee_id == null) {
       select += `<option value="" disabled selected>-- Select Teacher --</option>`;
     } else {
@@ -28,7 +32,7 @@ function populateTable(data) {
       select += `<option value="${teacher.employee_id}">${teacher.name}  (${teacher.employee_id})</option>`;
     });
 
-    if (item.employee_id != null) {
+    if (item.employee_id != null && item.employee_id != 0) {
       select += `<option value="">-- Unassign Teacher --</option>`;
     }
     ``;
@@ -36,10 +40,10 @@ function populateTable(data) {
 
     resultsBody.innerHTML += `
       <tr>
-        <td>${item.class}</td>
+        <td>${item.class_name}</td>
         <td>${item.section}</td>
         <td>${select}</td>
-        <td><button class="assign-btn" style="margin-top: 0;" onclick="assignTeacher('${item.class}', '${item.section}')">Assign</button></td>
+        <td><button class="assign-btn" style="margin-top: 0;" onclick="assignTeacher('${item.class_name}', '${item.section}')">Assign</button></td>
       </tr>
     `;
   });
@@ -52,8 +56,13 @@ async function assignTeacher(classNum, section) {
   let unassignedTeacher = null;
 
   let oldTeacher = ctData.class_teachers.find(
-    (ct) => ct.class == classNum && ct.section == section
+    (ct) => ct.class_name == classNum && ct.section == section
   );
+
+  if (oldTeacher && oldTeacher.employee_id == employeeId) {
+    alert("No changes made. The selected teacher is already assigned.");
+    return;
+  }
 
   if (oldTeacher && oldTeacher.employee_id) {
     unassignedTeacher = oldTeacher.employee_id;
@@ -68,19 +77,21 @@ async function assignTeacher(classNum, section) {
       employeeId = null;
     }
   }
+  showOverlay();
   try {
     let out = {
       action: "assign_ct",
-      class: classNum,
-      section: section,
+      class_id: oldTeacher.class_id,
       employee_id: employeeId,
-      staff_id: loggedInUser.user_id,
+      user_id: loggedInUser.user_id,
     };
     if (unassignedTeacher && unassignedTeacher != employeeId) {
       out.unassigned_teacher = unassignedTeacher;
     }
 
-    const response = await postCall("/teacher", JSON.stringify(out));
+    let response = await postCall("/teacher", JSON.stringify(out));
+    hideOverlay();
+
     const data = response.result;
     if (response && response.success) {
       let selectedEmployee = ctData.unassigned_teachers.find(
@@ -88,7 +99,7 @@ async function assignTeacher(classNum, section) {
       );
 
       ctData.class_teachers = ctData.class_teachers.map((ct) => {
-        if (ct.class == classNum && ct.section == section) {
+        if (ct.class_name == classNum && ct.section == section) {
           return {
             ...ct,
             employee_id: employeeId,

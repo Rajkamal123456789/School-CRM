@@ -193,6 +193,7 @@ function includeClassOption() {
 
 async function init() {
   includeClassOption();
+  showOverlay();
   await getExamType();
 }
 
@@ -380,6 +381,7 @@ async function callUpdate(data) {
 }
 
 async function getClass(exam_type) {
+  showOverlay();
   try {
     if (prevExamType == exam_type) {
       showClassReportSection(classData);
@@ -392,14 +394,16 @@ async function getClass(exam_type) {
     };
     let response = await postCall("/teacher", JSON.stringify(payload));
     if (response.success) {
+      hideOverlay();
       classData = response.result.all_class_data;
       showClassReportSection(classData);
     } else {
-      alert(response.message);
+      throw new Error(response.message);
     }
   } catch (error) {
     console.error(error);
     alert("An error occurred while fetching class data");
+    hideOverlay();
   }
 }
 
@@ -414,9 +418,9 @@ async function getSubjects(class_id) {
   try {
     if (class_id in subjectMap) {
       includeSubjectsOption(subjectMap[class_id]);
-
       return;
     }
+    showOverlay();
     let payload = {
       action: "get-subjects-by-class",
       class_id: class_id,
@@ -425,16 +429,18 @@ async function getSubjects(class_id) {
     if (response.success) {
       let subjects = response.result.all_subjects;
       subjectMap[class_id] = subjects;
+      hideOverlay();
       includeSubjectsOption(subjects);
       for (let sub in subjects) {
         subID2Name[subjects[sub]["subject_id"]] = subjects[sub]["subject_name"];
       }
     } else {
-      alert(response.message);
+      throw new Error(response.message);
     }
   } catch (error) {
     console.error(error);
-    alert("An error occurred while fetching class data");
+    alert(error.message || "An error occurred while fetching class data");
+    hideOverlay();
   }
 }
 
@@ -478,6 +484,7 @@ function showReportSection(data) {
   resultTable.style.display = "table";
   resultDiv.style.display = "block";
   activateListener();
+  hideOverlay();
 }
 
 function showClassReportSection(data) {
@@ -515,6 +522,7 @@ function showClassReportSection(data) {
   resultTable.style.display = "table";
   resultDiv.style.display = "block";
   activateListener();
+  hideOverlay();
 }
 
 async function getExamType() {

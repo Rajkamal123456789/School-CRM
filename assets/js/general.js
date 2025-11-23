@@ -131,3 +131,69 @@ function sanitizeInput(input) {
 
   return sanitizedInput.trim();
 }
+
+function showOverlay(content = "Fetching Data. Please Wait.") {
+  var isOverlayExists = document.getElementById("overlay");
+  if (isOverlayExists) {
+    isOverlayExists.parentNode.removeChild(isOverlayExists);
+  }
+
+  var overlay = document.createElement("div");
+  overlay.id = "overlay";
+  overlay.classList.add("overlay");
+
+  var spinner = document.createElement("div");
+  spinner.classList.add("spinner");
+
+  var loadingText = document.createElement("h4");
+  loadingText.classList.add("loading-text");
+  loadingText.textContent = content;
+
+  overlay.appendChild(spinner);
+  overlay.appendChild(loadingText);
+
+  var dashboardContent = document.querySelector(".main-content");
+  dashboardContent.appendChild(overlay);
+  overlay.style.display = "block";
+}
+
+function hideOverlay() {
+  var overlay = document.getElementById("overlay");
+  if (overlay) overlay.parentNode.removeChild(overlay);
+}
+
+function romanToInt(roman) {
+  const romanMap = {
+    I: 1,
+    II: 2,
+    III: 3,
+    IV: 4,
+    V: 5,
+    VI: 6,
+    VII: 7,
+    VIII: 8,
+    IX: 9,
+    X: 10,
+    XI: 11,
+    XII: 12,
+  };
+  return romanMap[roman.trim().toUpperCase()] || null;
+}
+
+function intToRoman(num) {
+  const intMap = {
+    1: "I",
+    2: "II",
+    3: "III",
+    4: "IV",
+    5: "V",
+    6: "VI",
+    7: "VII",
+    8: "VIII",
+    9: "IX",
+    10: "X",
+    11: "XI",
+    12: "XII",
+  };
+  return intMap[num] || null;
+}

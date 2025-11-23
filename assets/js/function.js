@@ -117,3 +117,25 @@ function getSection() {
     select.appendChild(option);
   });
 }
+
+function getClassSectionId(classValue, sectionValue) {
+  let classsecAllowed = JSON.parse(sessionStorage.getItem("class"));
+  for (let obj in classsecAllowed) {
+    if (
+      classsecAllowed[obj]["class_name"] == classValue &&
+      classsecAllowed[obj]["section"] == sectionValue
+    ) {
+      return classsecAllowed[obj]["class_id"];
+    }
+  }
+}
+
+function getDistintClass() {
+  let classsecAllowed = JSON.parse(sessionStorage.getItem("class"));
+  let classList = new Set();
+  for (let obj in classsecAllowed) {
+    classList.add(classsecAllowed[obj]["class_name"]);
+  }
+  classList = Array.from(classList).sort((a, b) => a - b);
+  return classList;
+}

@@ -20,8 +20,8 @@
           <h2>Attendance Register</h2>
           <form class="horizontalForm" id="attendanceForm">
             <div class="form-group">
-              <label for="teacher_id">Employee ID:</label>
-              <input type="number" id="teacher_id" required />
+              <label for="employee_id">Employee ID:</label>
+              <input type="number" id="employee_id" required />
             </div>
 
             <div class="form-group">
@@ -49,8 +49,8 @@
 
           <div class="form-group">
             <input
-              id="teacher_id_hidden"
-              name="teacher_id_hidden"
+              id="employee_id_hidden"
+              name="employee_id_hidden"
               min="1"
               hidden
             />
@@ -74,53 +74,53 @@
     <script src="assets/js/check_auth.js"></script>
     <script src="assets/js/config.js"></script>
     <script src="assets/js/general.js"></script>
-    <script src="assets/js/students.js"></script>
+    <script src="assets/js/student/attendance.js"></script>
     <script>
       includeHTML("navbar", "partials/navbar.html");
       includeHTML("header", "partials/header.html");
       includeHTML("footer", "partials/footer.html");
 
-      document.addEventListener("DOMContentLoaded", () => {
-        const teacherIdInput = document.getElementById("teacher_id");
-        const dropdown = document.getElementById("class_section_dropdown");
-        const form = document.getElementById("attendanceForm");
-        const container = document.getElementById("attendanceCardsContainer");
-        const submitBtn = document.getElementById("submitAttendanceBtn");
-        const presentCount = document.getElementById("totalPresent");
-        const absentCount = document.getElementById("totalAbsent");
+      // document.addEventListener("DOMContentLoaded", () => {
+      //   const teacherIdInput = document.getElementById("employee_id");
+      //   const dropdown = document.getElementById("class_section_dropdown");
+      //   const form = document.getElementById("attendanceForm");
+      //   const container = document.getElementById("attendanceCardsContainer");
+      //   const submitBtn = document.getElementById("submitAttendanceBtn");
+      //   const presentCount = document.getElementById("totalPresent");
+      //   const absentCount = document.getElementById("totalAbsent");
 
-        teacherIdInput.addEventListener("blur", () => {
-          const teacherId = teacherIdInput.value;
-          loadClassSections({ teacherId, dropdown });
-        });
+      //   teacherIdInput.addEventListener("blur", () => {
+      //     const teacherId = teacherIdInput.value;
+      //     loadClassSections({ teacherId, dropdown });
+      //   });
 
-        form.addEventListener("submit", (event) => {
-          event.preventDefault();
-          const [cls, section] = dropdown.value.split(",");
-          loadStudentsAttendance({
-            cls,
-            section,
-            container,
-            submitBtn,
-            presentCount,
-            absentCount,
-          });
-        });
+      //   form.addEventListener("submit", (event) => {
+      //     event.preventDefault();
+      //     const [cls, section] = dropdown.value.split(",");
+      //     loadStudentsAttendance({
+      //       cls,
+      //       section,
+      //       container,
+      //       submitBtn,
+      //       presentCount,
+      //       absentCount,
+      //     });
+      //   });
 
-        submitBtn.addEventListener("click", () => {
-          const teacherId = document.getElementById("teacher_id_hidden").value;
-          const [cls, section] = dropdown.value.split(",");
-          const date = document.getElementById("attendance_date").value;
-          submitAttendance({
-            teacherId,
-            cls,
-            section,
-            date,
-            container,
-            submitBtn,
-          });
-        });
-      });
+      //   submitBtn.addEventListener("click", () => {
+      //     const teacherId = document.getElementById("teacher_id_hidden").value;
+      //     const [cls, section] = dropdown.value.split(",");
+      //     const date = document.getElementById("attendance_date").value;
+      //     submitAttendance({
+      //       teacherId,
+      //       cls,
+      //       section,
+      //       date,
+      //       container,
+      //       submitBtn,
+      //     });
+      //   });
+      // });
     </script>
   </body>
 </html>
